@@ -227,7 +227,7 @@ nav{padding-left:clamp(12px,4vw,18px);padding-right:clamp(12px,4vw,18px)}
 
 <section id="sampark"><div class="bd rv"><div class="gn" style="color:#e9c98a">॥ शुभ कार्य में देरी न करें ॥</div><h2>आज ही संपर्क करें</h2><p>अपनी पूजा या अनुष्ठान की तिथि पक्की करने के लिए अभी बुक करें।</p>
  <span class="cw mag"><button class="cta" data-book>अभी बुक करें 🙏</button></span></div>
- <div class="ci"><a class="cc rv" id="cnum" href="#" data-unlock><i>📞</i><b>मोबाइल / WhatsApp</b><span id="numtxt">🔒 नंबर देखने के लिए यहाँ क्लिक करें</span></a><a class="cc rv" href="mailto:royalpandit@gmail.com"><i>✉️</i><b>ईमेल</b><span>royalpandit@gmail.com</span></a><div class="cc rv"><i>📍</i><b>पता</b><span>ग्राम घंटेल, जिला चूरू, राजस्थान</span></div></div>
+ <div class="ci"><a class="cc rv" id="cnum" href="#" data-unlock><i>📞</i><b>मोबाइल / WhatsApp</b><span id="numtxt">🔒 नंबर देखने के लिए यहाँ क्लिक करें</span></a><a class="cc rv" href="mailto:www.royalpandit@gmail.com"><i>✉️</i><b>ईमेल</b><span>www.royalpandit@gmail.com</span></a><div class="cc rv"><i>📍</i><b>पता</b><span>ग्राम घंटेल, जिला चूरू, राजस्थान</span></div></div>
 <div class="so-h rv">हमसे जुड़ें</div>
 <div class="so rv"><a class="yt2" href="https://youtube.com/@dhaneshshastri?si=tG7kPRo-rGYlHoXA" target="_blank" rel="noopener">▶ YouTube चैनल</a><a class="fb2" href="https://www.facebook.com/share/1LyCbnPeMd/" target="_blank" rel="noopener">f Facebook</a><a class="ig2" href="https://www.instagram.com/royalpandit18_official?lqvp=ZmZzdjY0djZ0azY3" target="_blank" rel="noopener">📷 Instagram</a></div></section>
 <footer><b>Royal Pandit</b> · घंटेल, चूरू, राजस्थान<br>॥ जय श्री राम ॥</footer>
@@ -269,14 +269,14 @@ if(!rm&&matchMedia('(hover:hover)').matches){$$('.mag').forEach(function(el){el.
  $$('.sc').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transform='rotateX('+((.5-y)*8)+'deg) rotateY('+((x-.5)*8)+'deg)'});c.addEventListener('mouseleave',function(){c.style.transform=''})})}
 document.addEventListener('click',function(e){var b=e.target.closest('.cta');if(!b)return;var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),p=document.createElement('span');p.className='rip';p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.appendChild(p);setTimeout(function(){p.remove()},650)});
 var md=$('#md'),t=new Date();$('#d').min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
-var NUM=atob('OTE2NjM4MzQyNA=='),MAIL='royalpandit@gmail.com';
+var NUM=atob('OTE2NjM4MzQyNA=='),MAIL='www.royalpandit@gmail.com';
 function view(v){['v1','v2','v3','v4','v5'].forEach(function(k){$('#'+k).classList.toggle('on',k===v)})}
 function op(v){view(v||'v1');md.classList.add('open')}
 function cl(){md.classList.remove('open');var f=$('#dmf');if(f)f.src='about:blank'}
 $$('[data-book]').forEach(function(b){b.addEventListener('click',function(){op('v1');if(b.dataset.svc)$('#s').value=b.dataset.svc})});
 $$('[data-demo]').forEach(function(b){b.addEventListener('click',function(){if(want){want=false;gn.gain.cancelScheduledValues(ac.currentTime);gn.gain.value=0;mu.textContent='🔇'}$('#dmf').src='https://www.youtube-nocookie.com/embed/ckxY54AKy84?autoplay=1&rel=0&playsinline=1';op('v5')})});
 $('#cl').onclick=cl;$('#ok2').onclick=cl;md.onclick=function(e){if(e.target===md)cl()};addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
-function mail(d){d._captcha='false';d._template='table';return fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!(j&&(j.success===true||j.success==='true')))throw 0})}
+function mail(d){d._captcha='false';d._template='table';var f=new URLSearchParams();Object.keys(d).forEach(function(k){f.append(k,d[k])});return fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Accept':'application/json'},body:f}).then(function(r){return r.json()}).then(function(j){if(!j||!(j.success===true||j.success==='true'))throw 0})}
 $('#fm').addEventListener('submit',function(e){e.preventDefault();var b=$('#sb'),m=$('#fmsg');b.disabled=true;b.textContent='भेज रहे हैं...';m.textContent='';
  mail({_subject:'नई पूजा बुकिंग - '+$('#n').value,'नाम':$('#n').value,'मोबाइल':$('#p').value,'सेवा':$('#s').value,'तिथि':$('#d').value||'-','स्थान':$('#pl').value||'-'}).then(function(){$('#fm').reset();view('v2')}).catch(function(){m.textContent='बुकिंग अभी नहीं जा सकी। इंटरनेट जाँचकर दोबारा प्रयास करें।'}).then(function(){b.disabled=false;b.textContent='बुकिंग भेजें 🙏'})});
 function isU(){try{var t=+localStorage.getItem('rp_un');return !!t&&Date.now()-t<864e5}catch(x){return false}}
