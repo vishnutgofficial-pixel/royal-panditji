@@ -138,6 +138,12 @@ nav{padding-left:clamp(12px,4vw,18px);padding-right:clamp(12px,4vw,18px)}
 .so a:hover{transform:translateY(-2px)}
 .so .yt2{background:#e62117}.so .fb2{background:#1877f2}.so .ig2{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}
 .so-h{text-align:center;margin-top:30px;font:400 20px 'Yatra One',serif;color:var(--a2)}
+
+.pi button.dm{background:var(--a);border-color:var(--a);color:#fff}
+.pi button.dm:hover{background:var(--a2);border-color:var(--a2)}
+.dmw{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;margin-top:10px}
+.dmw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dml{display:block;text-align:center;margin-top:12px;font-size:13px;color:var(--a2);text-decoration:underline}
 </style>
 </head>
 <body>
@@ -192,7 +198,7 @@ nav{padding-left:clamp(12px,4vw,18px);padding-right:clamp(12px,4vw,18px)}
 
 <section id="mulya"><div class="eb rv">॥ सेवा सूची ॥</div><h2 class="rv">सेवाएँ एवं <span class="gt">शुल्क</span></h2><p class="sub rv">हर सेवा की राशि एक नज़र में।</p>
 <div class="pl">
- <div class="pi rv"><b>संगीतमय सुंदरकांड</b><span class="pr">₹ 6,100/-</span><button data-book data-svc="संगीतमय सुंदरकांड">बुक करें</button></div>
+ <div class="pi rv"><b>संगीतमय सुंदरकांड</b><span class="pr">₹ 6,100/-</span><button class="dm" data-demo>▶ डेमो सुनें</button><button data-book data-svc="संगीतमय सुंदरकांड">बुक करें</button></div>
  <div class="pi rv"><b>वास्तु शांति</b><span class="pr">₹ 11,000/-</span><button data-book data-svc="वास्तु शांति">बुक करें</button></div>
  <div class="pi rv"><b>वैदिक संगीतमय विवाह</b><span class="pr">₹ 21,000/-</span><button data-book data-svc="वैदिक संगीतमय विवाह">बुक करें</button></div>
  <div class="pi rv"><b>हवन-पूजन</b><span class="pr">₹ 3,100/-</span><button data-book data-svc="हवन-पूजन">बुक करें</button></div>
@@ -230,7 +236,8 @@ nav{padding-left:clamp(12px,4vw,18px);padding-right:clamp(12px,4vw,18px)}
  <div class="vw" id="v3"><h3>संपर्क नंबर देखें</h3><p>नंबर देखने के लिए अपना नाम, मोबाइल नंबर भरें और छोटा सा जोड़ हल करें।</p>
  <form id="nf"><input id="n3" required placeholder="आपका नाम"><input id="p3" type="tel" required placeholder="आपका मोबाइल नंबर"><input id="q3" inputmode="numeric" required placeholder="जाँच">
  <button class="cta" type="submit">नंबर दिखाएँ</button><p class="er" id="nmsg"></p></form></div>
- <div class="vw" id="v4"><h3>संपर्क नंबर 🙏</h3><p id="rn" style="font-size:22px;color:var(--a2);font-weight:700;margin:6px 0 12px"></p><a class="cta" id="rc" href="#" style="text-decoration:none;box-sizing:border-box">📞 कॉल करें</a><a class="cta" id="rw" href="#" style="text-decoration:none;box-sizing:border-box;margin-top:10px;background:#25d366">💬 WhatsApp करें</a></div></div></div>
+ <div class="vw" id="v4"><h3>संपर्क नंबर 🙏</h3><p id="rn" style="font-size:22px;color:var(--a2);font-weight:700;margin:6px 0 12px"></p><a class="cta" id="rc" href="#" style="text-decoration:none;box-sizing:border-box">📞 कॉल करें</a><a class="cta" id="rw" href="#" style="text-decoration:none;box-sizing:border-box;margin-top:10px;background:#25d366">💬 WhatsApp करें</a></div>
+ <div class="vw" id="v5"><h3>संगीतमय सुंदरकांड 🎶</h3><p>डेमो सुनिए</p><div class="dmw"><iframe id="dmf" title="संगीतमय सुंदरकांड डेमो" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="dml" href="https://www.youtube.com/watch?v=ckxY54AKy84" target="_blank" rel="noopener">YouTube पर खोलें</a></div></div></div>
 
 <script>
 (function(){
@@ -254,10 +261,11 @@ if(!rm&&matchMedia('(hover:hover)').matches){$$('.mag').forEach(function(el){el.
 document.addEventListener('click',function(e){var b=e.target.closest('.cta');if(!b)return;var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),p=document.createElement('span');p.className='rip';p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.appendChild(p);setTimeout(function(){p.remove()},650)});
 var md=$('#md'),t=new Date();$('#d').min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 var NUM=atob('OTE2NjM4MzQyNA=='),MAIL='royalpandit@gmail.com';
-function view(v){['v1','v2','v3','v4'].forEach(function(k){$('#'+k).classList.toggle('on',k===v)})}
+function view(v){['v1','v2','v3','v4','v5'].forEach(function(k){$('#'+k).classList.toggle('on',k===v)})}
 function op(v){view(v||'v1');md.classList.add('open')}
-function cl(){md.classList.remove('open')}
+function cl(){md.classList.remove('open');var f=$('#dmf');if(f)f.src='about:blank'}
 $$('[data-book]').forEach(function(b){b.addEventListener('click',function(){op('v1');if(b.dataset.svc)$('#s').value=b.dataset.svc})});
+$$('[data-demo]').forEach(function(b){b.addEventListener('click',function(){if(want){want=false;gn.gain.cancelScheduledValues(ac.currentTime);gn.gain.value=0;mu.textContent='🔇'}$('#dmf').src='https://www.youtube-nocookie.com/embed/ckxY54AKy84?autoplay=1&rel=0&playsinline=1';op('v5')})});
 $('#cl').onclick=cl;$('#ok2').onclick=cl;md.onclick=function(e){if(e.target===md)cl()};addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
 function mail(d){d._captcha='false';d._template='table';return fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!(j&&(j.success===true||j.success==='true')))throw 0})}
 $('#fm').addEventListener('submit',function(e){e.preventDefault();var b=$('#sb'),m=$('#fmsg');b.disabled=true;b.textContent='भेज रहे हैं...';m.textContent='';
