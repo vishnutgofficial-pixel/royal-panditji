@@ -304,14 +304,16 @@ nav{padding-left:clamp(12px,4vw,18px);padding-right:clamp(12px,4vw,18px)}
 <div class="fb"><a class="w" id="fw" href="#" data-unlock aria-label="WhatsApp">💬</a><a class="c" id="fc" href="#" data-unlock aria-label="कॉल">📞</a></div>
 
 <div class="md" id="md"><div class="bx"><button class="x" id="cl" aria-label="बंद करें">×</button>
- <div class="vw on" id="v1"><h3>पूजा बुक करें</h3><p>जानकारी भरिए, फिर भुगतान करके बुकिंग पक्की कीजिए। पंडित जी स्वयं आपसे संपर्क करेंगे।</p>
+ <div class="vw on" id="v1"><h3>पूजा बुक करें</h3><p>जानकारी भरिए, फिर भुगतान कीजिए। भुगतान के बाद ही बुकिंग पंडित जी को भेजी जाएगी। पंडित जी स्वयं आपसे संपर्क करेंगे।</p>
  <form id="fm"><input id="n" required placeholder="आपका नाम"><input id="p" type="tel" required placeholder="आपका मोबाइल नंबर">
  <select id="s"><option>सुंदरकांड पाठ</option><option>संगीतमय सुंदरकांड</option><option>हवन-पूजन</option><option>वैदिक संगीतमय विवाह</option><option>पूजा-पाठ</option><option>वास्तु शांति</option><option>ज्योतिष परामर्श</option><option>अन्य</option></select>
  <input id="d" type="date"><input id="pl" placeholder="स्थान (गाँव/शहर)">
- <button class="cta" type="submit" id="sb">बुकिंग भेजें और भुगतान करें 💳</button><p class="er" id="fmsg"></p></form></div>
- <div class="vw" id="v2"><h3 id="v2t">बुकिंग मिल गई 🙏</h3><p id="v2m">पंडित जी जल्द ही आपसे संपर्क करेंगे।</p>
- <a class="cta" id="wab" target="_blank" rel="noopener" style="margin:0 0 10px;text-decoration:none;box-sizing:border-box;background:#25d366">💬 WhatsApp पर बुकिंग भेजें</a>
- <a class="cta" id="pay" href="https://rzp.io/rzp/5yFQmzEx" target="_blank" rel="noopener" style="margin:0 0 10px;text-decoration:none;box-sizing:border-box">💳 अभी भुगतान करें</a>
+ <button class="cta" type="submit" id="sb">आगे बढ़ें और भुगतान करें 💳</button><p class="er" id="fmsg"></p></form></div>
+ <div class="vw" id="v2"><h3 id="v2t">पहले भुगतान कीजिए 💳</h3><p id="v2m">बुकिंग तभी पंडित जी तक पहुँचेगी जब भुगतान हो जाएगा। 1) नीचे "अभी भुगतान करें" दबाकर भुगतान कीजिए। 2) भुगतान के बाद मिली Payment ID (pay_...) या UTR नंबर यहाँ डालिए।</p>
+ <a class="cta" id="pay" href="https://rzp.io/rzp/5yFQmzEx" target="_blank" rel="noopener" style="margin:0 0 14px;text-decoration:none;box-sizing:border-box">💳 अभी भुगतान करें</a>
+ <form id="pf"><input id="pid" required autocomplete="off" placeholder="Payment ID (pay_xxxxxxxxxxxxxx) या UTR नंबर"><button class="cta" type="submit" id="pb">✅ भुगतान हो गया, बुकिंग पक्की करें</button><p class="er" id="pmsg"></p></form></div>
+ <div class="vw" id="v6"><h3 id="v6t">बुकिंग भेज दी गई ✅</h3><p id="v6m">धन्यवाद! आपका भुगतान और बुकिंग पंडित जी तक पहुँच गई है। वे जल्द ही आपसे संपर्क करेंगे।</p>
+ <a class="cta" id="wab" target="_blank" rel="noopener" style="margin:0 0 10px;text-decoration:none;box-sizing:border-box;background:#25d366">💬 WhatsApp पर भी भेजें</a>
  <button class="cta" type="button" id="ok2">ठीक है</button></div>
  <div class="vw" id="v3"><h3>संपर्क नंबर देखें</h3><p>नंबर देखने के लिए अपना नाम, मोबाइल नंबर भरें और छोटा सा जोड़ हल करें।</p>
  <form id="nf"><input id="n3" required placeholder="आपका नाम"><input id="p3" type="tel" required placeholder="आपका मोबाइल नंबर"><input id="q3" inputmode="numeric" required placeholder="जाँच">
@@ -515,7 +517,7 @@ if(!rm&&matchMedia('(hover:hover)').matches){$$('.mag').forEach(function(el){el.
 document.addEventListener('click',function(e){var b=e.target.closest('.cta');if(!b)return;var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),p=document.createElement('span');p.className='rip';p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.appendChild(p);setTimeout(function(){p.remove()},650)});
 var md=$('#md'),t=new Date();$('#d').min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 var PAY='https://rzp.io/rzp/5yFQmzEx',NUM=atob('OTE2NjM4MzQyNA=='),MAIL='www.royalpandit@gmail.com';
-function view(v){['v1','v2','v3','v4','v5'].forEach(function(k){$('#'+k).classList.toggle('on',k===v)})}
+function view(v){['v1','v2','v3','v4','v5','v6'].forEach(function(k){$('#'+k).classList.toggle('on',k===v)})}
 function op(v){view(v||'v1');md.classList.add('open')}
 function cl(){md.classList.remove('open');var f=$('#dmf');if(f)f.src='about:blank'}
 $$('[data-book]').forEach(function(b){b.addEventListener('click',function(){op('v1');if(b.dataset.svc)$('#s').value=b.dataset.svc})});
@@ -524,20 +526,27 @@ $('#cl').onclick=cl;$('#ok2').onclick=cl;md.onclick=function(e){if(e.target===md
 function mail(d){d._captcha='false';d._template='table';var f=new URLSearchParams();Object.keys(d).forEach(function(k){f.append(k,d[k])});
  var ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},12000);
  return fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Accept':'application/json'},body:f,signal:ctl?ctl.signal:undefined}).then(function(r){clearTimeout(tm);return r.json()}).then(function(j){if(!j||!(j.success===true||j.success==='true'))throw 0}).catch(function(x){clearTimeout(tm);throw x})}
+var BK=null;
 $('#fm').addEventListener('submit',function(e){e.preventDefault();
- var b=$('#sb'),m=$('#fmsg'),nm=$('#n').value.trim(),ph=$('#p').value.replace(/\D/g,''),sv=$('#s').value,dt=$('#d').value||'-',pl=$('#pl').value||'-';
+ var m=$('#fmsg'),ph=$('#p').value.replace(/\D/g,'');
  if(ph.length<10){m.textContent='कृपया सही मोबाइल नंबर डालें (10 अंक)।';return}
+ m.textContent='';
+ BK={nm:$('#n').value.trim(),ph:ph,sv:$('#s').value,dt:$('#d').value||'-',pl:$('#pl').value||'-'};
+ $('#pid').value='';$('#pmsg').textContent='';
+ try{window.open(PAY,'_blank','noopener')}catch(x){}
+ view('v2')});
+$('#pf').addEventListener('submit',function(e){e.preventDefault();
+ var m=$('#pmsg'),id=$('#pid').value.trim(),b=$('#pb');
+ if(!BK){m.textContent='पहले बुकिंग की जानकारी भरिए।';view('v1');return}
+ if(!/^pay_[A-Za-z0-9]{10,}$/.test(id)&&!/^\d{12}$/.test(id)){m.textContent='भुगतान की रसीद वाली सही Payment ID (pay_...) या 12 अंक का UTR डालिए। बिना भुगतान के बुकिंग नहीं जाएगी।';return}
  b.disabled=true;b.textContent='भेज रहे हैं...';m.textContent='';
- var wt='नमस्ते पंडित जी, पूजा बुकिंग:\nनाम: '+nm+'\nमोबाइल: '+ph+'\nसेवा: '+sv+'\nतिथि: '+dt+'\nस्थान: '+pl,
-     wl='https://wa.me/91'+NUM+'?text='+encodeURIComponent(wt);
- function done(ok){
-  $('#fm').reset();$('#pay').href=PAY;$('#wab').href=wl;
-  $('#v2t').textContent=ok?'बुकिंग भेज दी गई ✅':'एक आख़िरी कदम 🙏';
-  $('#v2m').textContent=ok?'धन्यवाद! अब नीचे "अभी भुगतान करें" दबाकर भुगतान कीजिए, तब आपकी बुकिंग पक्की होगी।':'आपकी बुकिंग ईमेल से नहीं जा सकी। पहले नीचे WhatsApp वाला बटन दबाकर बुकिंग भेजिए, फिर भुगतान कीजिए।';
-  $('#wab').textContent=ok?'💬 WhatsApp पर भी भेजें':'💬 WhatsApp पर बुकिंग भेजें (ज़रूरी)';
-  var v2=$('#v2');if(ok)v2.insertBefore($('#pay'),$('#wab'));else v2.insertBefore($('#wab'),$('#pay'));
-  view('v2');b.disabled=false;b.textContent='बुकिंग भेजें और भुगतान करें 💳'}
- mail({_subject:'नई पूजा बुकिंग - '+nm,'नाम':nm,'मोबाइल':ph,'सेवा':sv,'तिथि':dt,'स्थान':pl}).then(function(){done(true)}).catch(function(){done(false)})});
+ var k=BK,wt='नमस्ते पंडित जी, पूजा बुकिंग (भुगतान हो चुका):\nनाम: '+k.nm+'\nमोबाइल: '+k.ph+'\nसेवा: '+k.sv+'\nतिथि: '+k.dt+'\nस्थान: '+k.pl+'\nPayment ID: '+id;
+ function fin(ok){b.disabled=false;b.textContent='✅ भुगतान हो गया, बुकिंग पक्की करें';
+  if(!ok){m.textContent='बुकिंग भेजने में दिक्कत आई। इंटरनेट देखकर फिर दबाइए, या नीचे WhatsApp से भेजिए।';$('#pf').insertAdjacentHTML('beforeend','');}
+  return ok}
+ mail({_subject:'नई पूजा बुकिंग (भुगतान हो चुका) - '+k.nm,'नाम':k.nm,'मोबाइल':k.ph,'सेवा':k.sv,'तिथि':k.dt,'स्थान':k.pl,'Payment ID':id})
+ .then(function(){fin(true);$('#fm').reset();$('#wab').href='https://wa.me/91'+NUM+'?text='+encodeURIComponent(wt);BK=null;view('v6')})
+ .catch(function(){fin(false)})});
 function isU(){try{var t=+localStorage.getItem('rp_un');return !!t&&Date.now()-t<864e5}catch(x){return false}}
 function applyU(){var f=NUM.slice(0,5)+' '+NUM.slice(5),t='tel:+91'+NUM,w='https://wa.me/91'+NUM;$('#numtxt').textContent=f+' (कॉल / WhatsApp)';$('#cnum').href=t;$('#fw').href=w;$('#fc').href=t;$('#hc').href=t;$('#rc').href=t;$('#rw').href=w;$('#rn').textContent=f;$$('[data-unlock]').forEach(function(e){e.removeAttribute('data-unlock')})}
 if(isU())applyU();
