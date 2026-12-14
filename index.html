@@ -244,6 +244,13 @@ html.ar1 .arp{width:210px;height:210px}
 .abody{display:none;margin-top:18px}#aarti.open .abody{display:block}
 .asa{display:flex;justify-content:center;margin-bottom:8px}
 .ar-all{padding:12px 22px;border-radius:999px;border:2px solid var(--gd);background:var(--s);color:var(--a2);font:700 14.5px 'Noto Sans Devanagari',sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(139,26,43,.15)}
+.pgh{justify-content:flex-start;align-items:center}
+.pgm{display:flex;flex-wrap:wrap;gap:8px;margin:0 auto}
+.pgm b{font:700 clamp(1rem,3vw,1.3rem) 'Yatra One',serif;color:var(--a);padding:3px 14px;border:2px solid var(--gd);border-radius:99px;background:rgba(242,193,78,.12);-webkit-text-stroke:.35px currentColor}
+.lclk{display:inline-block;margin-left:clamp(10px,2vw,18px);padding:0 14px;border:2px solid var(--gd);border-radius:16px;font:700 .62em/1.35 'Yatra One',serif;font-variant-numeric:tabular-nums;letter-spacing:.05em;color:var(--a);vertical-align:middle;-webkit-text-stroke:.4px currentColor;white-space:nowrap}
+.pgi i{color:#b07d00;font-weight:700;font-size:13px}.pgi b{color:#1f7a3a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pgi i{color:#f2c14e}:root:not([data-theme="light"]) .pgi b{color:#6fe39a}}
+:root[data-theme="dark"] .pgi i{color:#f2c14e}:root[data-theme="dark"] .pgi b{color:#6fe39a}
 </style>
 </head>
 <script>(function(){try{var q=new URLSearchParams(location.search);if(q.get('aarti')){document.documentElement.classList.add('sh','one')}if(q.get('share')){document.documentElement.classList.add('sh');if(q.get('share')!=='all')document.documentElement.classList.add('one')}}catch(e){}})()</script>
@@ -309,7 +316,7 @@ html.ar1 .arp{width:210px;height:210px}
  </div><p class="pn rv">अधिक जानकारी के लिए सीधे संपर्क करें।</p></section>
 
 
-<section id="panchang"><div class="eb rv">॥ पंचांग केंद्र ॥</div><h2 class="rv">हिन्दू <span class="gt">पंचांग</span></h2><p class="sub rv"><span class="ld"></span>लाइव · घंटेल, चूरू के अनुसार</p>
+<section id="panchang"><div class="eb rv">॥ पंचांग केंद्र ॥</div><h2 class="rv">हिन्दू <span class="gt">पंचांग</span><span class="lclk" id="lclk" aria-live="off">--:--:--</span></h2><p class="sub rv"><span class="ld"></span>लाइव · घंटेल, चूरू के अनुसार</p>
 <div class="tabs tiles rv" id="tabs" role="tablist"><button class="tb" data-t="mk" role="tab"><i>🗓️</i><b>मासिक</b><small>माह के पक्ष एवं तिथि</small></button><button class="tb on" data-t="pg" role="tab"><i>📜</i><b>पंचांग</b><small>तिथि, नक्षत्र, योग, करण, राशि, सूर्य-चंद्र समय</small></button><button class="tb" data-t="ty" role="tab"><i>🪔</i><b>त्यौहार</b><small>त्यौहार एवं व्रत के दिन</small></button><button class="tb" data-t="ku" role="tab"><i>🔯</i><b>कुंडली</b><small>ग्रह स्थिति, लग्न</small></button><button class="tb" data-t="mh" role="tab"><i>⏳</i><b>मुहूर्त</b><small>मुहूर्त, चौघड़िया, होरा, लग्न, राहुकाल</small></button><button class="tb" data-t="dy" role="tab"><i>🧭</i><b>दिशा यंत्र</b><small>कम्पास एवं दिशा-शूल</small></button></div>
 <div class="pn on" id="p-pg"><div class="pgc" id="pgc"></div></div>
 <div class="pn" id="p-mk"><div class="pgc"><div class="mh"><button class="nb" id="mp" aria-label="पिछला माह">‹</button><h3 id="mt2"></h3><button class="nb" id="mn" aria-label="अगला माह">›</button></div><div class="mg" id="mg"></div></div><div class="pgc" id="mdet" style="margin-top:14px"></div></div>
@@ -639,13 +646,18 @@ function endT(e,base){return e?'तक '+fd(P.jd2ms(e),base):''}
 function dayCards(D,live){var base=live?Date.now():D.r.sunrise,r=D.r;
  var dn=(r.var),mname=D.mon.name+(D.mon.adhik?' (अधिक)':'');
  var am=P.MASA[D.mon.amanta];
- return card('तिथि',D.tn.p+' '+D.tn.n,endT(D.tEnd,base))+card('नक्षत्र',P.NAK[D.nk],'चरण '+D.pada+' · '+endT(D.nEnd,base))+card('योग',P.YOGA[D.yg],endT(D.yEnd,base))+card('करण',D.kr,endT(D.kEnd,base))
- +card('नक्षत्र चरण (पद)','चरण '+D.pada,'')+card('वार',dn,'')+card('पक्ष',D.tn.p+' पक्ष','')+card('चंद्र राशि',D.moonR,'')+card('सूर्य राशि',D.sunR,'')
- +card('ऋतु',D.ritu,'')+card('अयन',D.ayana,'')+card('माह (पूर्णिमांत)',mname,'अमांत: '+am)+card('विक्रम संवत',D.yi.vs,'')+card('शक संवत',D.yi.shaka,'')+card('संवत्सर',D.yi.samv,'')
- +card('सूर्योदय',f(r.sunrise),'')+card('सूर्यास्त',f(r.sunset),'')+card('चंद्रोदय',D.me.rise?fd(D.me.rise,r.sunrise):'—','')+card('चंद्रास्त',D.me.set?fd(D.me.set,r.sunrise):'—','')}
+ return card('तिथि',D.tn.p+' '+D.tn.n,endT(D.tEnd,base))+card('वार',dn,'')+card('नक्षत्र',P.NAK[D.nk],'चरण '+D.pada+' · '+endT(D.nEnd,base))+card('करण',D.kr,endT(D.kEnd,base))+card('योग',P.YOGA[D.yg],endT(D.yEnd,base))
+ +card('ऋतु',D.ritu,'')+card('अयन',D.ayana,'')+card('मास (अमांत)',am+(D.mon.adhik?' (अधिक)':''),'')+card('मास (पूर्णिमांत)',mname,'')
+ +card('विक्रम संवत',D.yi.vs,'')+card('शक संवत',D.yi.shaka,'')+card('संवत्सर नाम',D.yi.samv,'')
+ +card('सूर्योदय',f(r.sunrise),'')+card('सूर्यास्त',f(r.sunset),'')+card('चंद्रोदय',D.me.rise?fd(D.me.rise,r.sunrise):'—','')+card('चंद्रास्त',D.me.set?fd(D.me.set,r.sunrise):'—','')
+ +card('चंद्र राशि',D.moonR,'')+card('सूर्य राशि',D.sunR,'')}
+/* लाइव घड़ी */
+(function(){var el=document.getElementById('lclk');if(!el)return;function z(x){return (x<10?'0':'')+x}
+ function tk(){var d=new Date(Date.now()+IST);el.textContent=z(d.getUTCHours())+':'+z(d.getUTCMinutes())+':'+z(d.getUTCSeconds())}
+ tk();setInterval(tk,1000)})();
 /* पंचांग टैब (लाइव) */
 function renderPG(){var a=pdateNow(),D=fullData(a[0],a[1],a[2],Date.now()),n=new Date(Date.now()+IST);
- $('#pgc').innerHTML='<div class="pgh"><h3>'+D.r.var+', '+a[2]+' '+MN[a[1]-1]+' '+a[0]+'</h3><small><span class="ld"></span>अभी '+pad(n.getUTCHours())+':'+pad(n.getUTCMinutes())+'</small></div><div class="pgg">'+dayCards(D,true)+'</div><p class="pgn">तिथि, नक्षत्र, योग और करण अभी के समय के अनुसार हैं। वार सूर्योदय से बदलता है।</p>'}
+ $('#pgc').innerHTML='<div class="pgh"><h3>'+D.r.var+', '+a[2]+' '+MN[a[1]-1]+' '+a[0]+'</h3><div class="pgm"><b>'+D.mon.name+(D.mon.adhik?' (अधिक)':'')+'</b><b>'+D.tn.p+' पक्ष</b></div><small><span class="ld"></span>लाइव</small></div><div class="pgg">'+dayCards(D,true)+'</div><p class="pgn">तिथि, नक्षत्र, योग और करण अभी के समय के अनुसार हैं। वार सूर्योदय से बदलता है।</p>'}
 /* मासिक */
 var mY,mM,mSel;
 function light(y,m,d){var s=P.sunTimes(y,m,d,LAT,LON).rise+60000,j=P.ms2jd(s),ti=P.tithiAt(j),tn=P.tithiName(ti);return {ti:ti,short:tn.n.length>5?tn.n.slice(0,4):tn.n,p:tn.p}}
