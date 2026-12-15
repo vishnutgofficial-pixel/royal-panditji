@@ -316,7 +316,7 @@ html.ar1 .arp{width:210px;height:210px}
 .mz-dt h3{margin-bottom:6px}.mz-row{padding:7px 0;border-top:1px dashed var(--l);font:400 14.5px/1.7 'Noto Sans Devanagari',sans-serif;color:var(--t)}
 .mz-row:first-of-type{border-top:0}.mz-row b{color:var(--a2)}
 .mz-st{display:inline-block;padding:3px 12px;border-radius:999px;font:700 12.5px 'Noto Sans Devanagari',sans-serif;margin-top:4px}
-.mz-st.ok{background:#e4f6ea;color:#12713a}.mz-st.bad{background:#fde5e3;color:#b1201a}.mz-st.mix{background:#fff0d4;color:#9a5e00}
+.mz-st.ok{background:#e4f6ea;color:#0f6a35;border:1px solid #1d9a4b}.mz-st.bad{background:#fde5e3;color:#b1201a;border:1px solid #d7261e}.mz-st.mix{background:#fff0d4;color:#b45f00;border:1px solid #ff8a00}
 .mz-ms{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .mz-ms button{padding:8px 14px;border-radius:999px;border:2px solid var(--gd);background:var(--s);color:var(--a2);font:700 13.5px 'Noto Sans Devanagari',sans-serif;cursor:pointer}
 .mz-ms button.on{background:linear-gradient(135deg,var(--a2),var(--a));color:#fff}
@@ -620,7 +620,7 @@ function panchang(y,m,d,lat,lon){
  var dayStart=order.indexOf(CH_DAY[dow][0]);
  var ch=[];for(var i=0;i<8;i++)ch.push({n:order[(dayStart+i)%7],a:sr+i*part,b:sr+(i+1)*part});
  var nightPart=(sr+86400000-ss)/8,nStart=(order.indexOf(order[(dayStart+5)%7]));// night starts with 5th lord from day lord
- var cn=[];for(var k=0;k<8;k++)cn.push({n:order[(nStart+k)%7],a:ss+k*nightPart,b:ss+(k+1)*nightPart});
+ var cn=[];for(var k=0;k<8;k++)cn.push({n:order[(nStart+5*k)%7],a:ss+k*nightPart,b:ss+(k+1)*nightPart});
  return {sunrise:sr,sunset:ss,dow:dow,var:VAR[dow],tithi:tn.n,paksha:tn.p,tithiIdx:ti,tithiEnd:tEnd?jd2ms(tEnd):null,
   nak:NAK[nk],nakIdx:nk,nakEnd:nEnd?jd2ms(nEnd):null,yoga:YOGA[yg],yogaEnd:yEnd?jd2ms(yEnd):null,karana:kr,karanaEnd:kEnd?jd2ms(kEnd):null,
   sunRashi:RASHI[rs],moonRashi:RASHI[rc],rahu:rk,gulika:gk,yama:yk,abhijit:ab,choDay:ch,choNight:cn,
@@ -1541,7 +1541,7 @@ D.forEach(function(ms,mi){ms.forEach(function(e){var p=e[0].split('-'),a=+p[0],b
 var $=function(s){return document.querySelector(s)},sec=$('#muhurat');
 function pos(b,m){return ((m-b+12)%12)+1}
 function cb(ent,b){if(b<0)return null;var bad=0;ent.c.forEach(function(r){var i=RS.indexOf(r);if([4,8,12].indexOf(pos(b,i))>=0)bad++});return bad===0?'ok':(bad===ent.c.length?'bad':'mix')}
-var CBT={ok:'✅ चंद्रबल अनुकूल',bad:'❌ चंद्रमा 4/8/12वां — वर्जित',mix:'⚠️ चरण के अनुसार — पंचांग से पुष्टि करें'};
+var CBT={ok:'✔ शुभ — चंद्रबल अनुकूल',bad:'✖ अशुभ — चंद्रमा 4/8/12वां, वर्जित',mix:'ठीक — चरण के अनुसार, पंचांग से पुष्टि करें'};
 var RB=-1,CM=0,CD=null;
 function dstr(m,d){return d+' '+MN[m]+' 2027 ('+WD[new Date(2027,m,d).getDay()]+')'}
 function cm(e){return e.c.map(function(x){return x}).join('/')}
@@ -1630,7 +1630,7 @@ $('#mz-big').addEventListener('click',function(){mzTog(this,'mzc-jn')});
 var VR=[[2027,0,15,11,20,55,9,0,26,4,0,38],[2027,0,19,1,16,12,9,4,30,4,0,13],[2027,0,20,2,1,2,9,5,31,4,0,7],[2027,0,23,3,16,29,9,8,34,3,29,46],[2027,0,24,4,1,26,9,9,35,3,29,39],[2027,0,26,5,0,16,9,11,37,3,29,25],[2027,0,27,5,14,0,9,12,38,3,29,18],[2027,0,30,6,22,41,9,15,41,3,28,55],[2027,0,31,7,4,56,9,16,42,3,28,48],[2027,1,2,7,28,53,9,18,44,3,28,32],[2027,1,3,8,10,43,9,19,45,3,28,24],[2027,1,9,10,22,40,9,25,49,3,27,37],[2027,1,10,11,5,9,9,26,50,3,27,29],[2027,1,11,11,17,51,9,27,51,3,27,21],[2027,1,14,0,27,33,10,0,53,3,26,57],[2027,1,15,1,11,24,10,1,53,3,26,49],[2027,1,21,4,9,15,10,7,57,3,26,3],[2027,1,22,4,23,48,10,8,57,3,25,55],[2027,1,25,6,5,16,10,11,58,3,25,33],[2027,1,26,6,18,15,10,12,59,3,25,25],[2027,1,27,7,0,52,10,13,59,3,25,18],[2027,1,28,7,13,10,10,14,59,3,25,11],[2027,2,1,7,25,13,10,15,59,3,25,4],[2027,2,2,8,7,7,10,17,0,3,24,57],[2027,2,3,8,18,56,10,18,0,3,24,50],[2027,2,4,9,0,44,10,19,0,3,24,43],[2027,2,9,11,1,41,10,24,0,3,24,12],[2027,2,10,11,14,32,10,25,0,3,24,6],[2027,2,11,11,27,36,10,26,0,3,24,0],[2027,2,14,1,8,2,10,29,0,3,23,43],[2027,3,18,4,26,53,0,3,32,3,22,24],[2027,3,19,5,10,41,0,4,31,3,22,25],[2027,3,21,6,7,43,0,6,28,3,22,28],[2027,3,23,7,3,42,0,8,25,3,22,32],[2027,3,24,7,16,16,0,9,24,3,22,34],[2027,3,25,7,28,34,0,10,22,3,22,36],[2027,3,26,8,10,38,0,11,21,3,22,38],[2027,3,27,8,22,33,0,12,19,3,22,41],[2027,3,28,9,4,22,0,13,17,3,22,43],[2027,4,4,11,18,10,0,19,7,3,23,3],[2027,4,7,0,29,31,0,22,1,3,23,15],[2027,4,8,1,13,52,0,22,59,3,23,20],[2027,4,9,1,28,19,0,23,57,3,23,24],[2027,4,13,3,25,37,0,27,49,3,23,44],[2027,4,14,4,9,33,0,28,47,3,23,50],[2027,4,15,4,23,19,0,29,45,3,23,55],[2027,4,16,5,6,54,1,0,42,3,24,1],[2027,4,17,5,20,18,1,1,40,3,24,6],[2027,4,18,6,3,32,1,2,38,3,24,12],[2027,4,19,6,16,35,1,3,36,3,24,19],[2027,4,20,6,29,24,1,4,34,3,24,25],[2027,4,21,7,12,1,1,5,31,3,24,31],[2027,4,22,7,24,23,1,6,29,3,24,38],[2027,4,23,8,6,34,1,7,27,3,24,44],[2027,4,24,8,18,33,1,8,24,3,24,51],[2027,4,25,9,0,25,1,9,22,3,24,58],[2027,4,30,11,0,17,1,14,10,3,25,35],[2027,4,31,11,12,57,1,15,7,3,25,42],[2027,5,1,11,26,2,1,16,5,3,25,50],[2027,5,5,1,22,32,1,19,55,3,26,23],[2027,5,9,3,21,37,1,23,44,3,26,57],[2027,5,10,4,5,57,1,24,42,3,27,6],[2027,5,11,4,19,59,1,25,39,3,27,15],[2027,5,12,5,3,43,1,26,36,3,27,24],[2027,5,13,5,17,9,1,27,34,3,27,33],[2027,5,15,6,13,16,1,29,28,3,27,52],[2027,5,16,6,25,59,2,0,26,3,28,1],[2027,5,17,7,8,31,2,1,23,3,28,11],[2027,5,18,7,20,51,2,2,20,3,28,20],[2027,5,19,8,3,2,2,3,17,3,28,30],[2027,5,21,8,26,56,2,5,12,3,28,50],[2027,5,26,10,26,15,2,9,58,3,29,41],[2027,5,27,11,8,34,2,10,55,3,29,51],[2027,5,28,11,21,12,2,11,53,4,0,2],[2027,10,10,11,4,4,6,23,10,4,27,14],[2027,10,11,11,16,35,6,24,10,4,27,23],[2027,10,12,11,29,24,6,25,10,4,27,33],[2027,10,15,1,9,49,6,28,11,4,28,1],[2027,10,16,1,23,47,6,29,12,4,28,10],[2027,10,20,3,20,25,7,3,14,4,28,45],[2027,10,21,4,4,31,7,4,15,4,28,54],[2027,10,23,5,2,31,7,6,16,4,29,11],[2027,10,24,5,16,23,7,7,17,4,29,19],[2027,10,25,6,0,9,7,8,17,4,29,27],[2027,10,26,6,13,46,7,9,18,4,29,35],[2027,10,29,7,23,15,7,12,20,4,29,58],[2027,11,2,9,0,20,7,15,23,5,0,19],[2027,11,7,10,29,44,7,20,27,5,0,53],[2027,11,8,11,11,58,7,21,28,5,0,59],[2027,11,9,11,24,30,7,22,29,5,1,5],[2027,11,12,1,4,23,7,25,32,5,1,22],[2027,11,13,1,18,27,7,26,33,5,1,28],[2027,11,14,2,2,48,7,27,34,5,1,33],[2028,0,15,4,10,44,9,0,10,5,2,50],[2028,0,16,4,25,26,9,1,11,5,2,49],[2028,0,17,5,9,50,9,2,12,5,2,48],[2028,0,18,5,23,51,9,3,13,5,2,47],[2028,0,19,6,7,30,9,4,14,5,2,46],[2028,0,21,7,3,46,9,6,16,5,2,42],[2028,0,22,7,16,27,9,7,17,5,2,40],[2028,0,31,11,4,24,9,16,26,5,2,15],[2028,1,1,11,16,24,9,17,27,5,2,12],[2028,1,5,1,6,49,9,21,31,5,1,55],[2028,1,6,1,20,22,9,22,32,5,1,51],[2028,1,10,3,18,43,9,26,35,5,1,31],[2028,1,11,4,3,57,9,27,35,5,1,25],[2028,1,12,4,19,9,9,28,36,5,1,20],[2028,1,13,5,4,10,9,29,37,5,1,14],[2028,1,15,6,3,9,10,1,38,5,1,3],[2028,1,17,7,0,21,10,3,39,5,0,50],[2028,1,20,8,8,10,10,6,41,5,0,31],[2028,1,22,9,2,8,10,8,42,5,0,18],[2028,1,27,11,1,17,10,13,43,4,29,43],[2028,1,28,11,13,18,10,14,44,4,29,35],[2028,1,29,11,25,25,10,15,44,4,29,28],[2028,2,3,1,2,53,10,18,44,4,29,6],[2028,2,4,1,15,53,10,19,45,4,28,58],[2028,2,5,1,29,15,10,20,45,4,28,50],[2028,2,9,3,26,43,10,24,45,4,28,19],[2028,2,10,4,11,50,10,25,45,4,28,12],[2028,2,12,5,12,7,10,27,44,4,27,56],[2028,2,13,5,26,57,10,28,44,4,27,48],[2028,3,14,7,29,54,0,0,21,4,24,9],[2028,3,15,8,12,35,0,1,20,4,24,4],[2028,3,16,8,24,55,0,2,19,4,23,59],[2028,3,17,9,6,58,0,3,17,4,23,54],[2028,3,21,10,24,19,0,7,12,4,23,37],[2028,3,22,11,6,19,0,8,10,4,23,33],[2028,3,27,1,9,16,0,13,2,4,23,16],[2028,3,29,2,5,50,0,14,59,4,23,11],[2028,4,3,4,1,7,0,18,52,4,23,2],[2028,4,5,4,29,49,0,20,48,4,22,58],[2028,4,6,5,14,19,0,21,46,4,22,57],[2028,4,7,5,28,48,0,22,44,4,22,55],[2028,4,9,6,27,17,0,24,40,4,22,53],[2028,4,11,7,24,33,0,26,36,4,22,52],[2028,4,12,8,7,36,0,27,34,4,22,52],[2028,4,13,8,20,16,0,28,32,4,22,52],[2028,4,14,9,2,37,0,29,30,4,22,52],[2028,4,19,11,2,15,1,4,19,4,22,55],[2028,4,20,11,14,20,1,5,17,4,22,56],[2028,4,21,11,26,37,1,6,14,4,22,57],[2028,4,24,1,5,1,1,9,7,4,23,2],[2028,5,10,8,28,7,1,25,24,4,23,59],[2028,5,14,10,16,17,1,29,14,4,24,19],[2028,5,15,10,28,9,2,0,11,4,24,24],[2028,5,16,11,10,6,2,1,8,4,24,30],[2028,5,17,11,22,13,2,2,6,4,24,36],[2028,5,20,1,0,3,2,4,57,4,24,54],[2028,5,26,3,23,52,2,10,41,4,25,33],[2028,5,27,4,8,19,2,11,38,4,25,40],[2028,5,28,4,22,42,2,12,35,4,25,48],[2028,5,29,5,6,58,2,13,32,4,25,55],[2028,9,30,11,5,56,6,12,53,5,19,35],[2028,9,31,11,17,53,6,13,53,5,19,48],[2028,10,4,1,6,57,6,17,53,5,20,37],[2028,10,5,1,19,35,6,18,53,5,20,49],[2028,10,6,2,2,24,6,19,53,5,21,2],[2028,10,10,3,25,55,6,23,54,5,21,50],[2028,10,11,4,9,59,6,24,55,5,22,2],[2028,10,12,4,24,20,6,25,55,5,22,13],[2028,10,13,5,8,55,6,26,56,5,22,25],[2028,10,18,7,21,48,7,1,58,5,23,23],[2028,10,19,8,5,34,7,2,59,5,23,35],[2028,10,21,9,1,48,7,5,0,5,23,57],[2028,10,26,11,2,23,7,10,3,5,24,53],[2028,10,27,11,14,17,7,11,4,5,25,3],[2028,11,1,1,3,18,7,15,7,5,25,46],[2028,11,2,1,16,4,7,16,8,5,25,56],[2028,11,3,1,29,4,7,17,9,5,26,7],[2028,11,9,4,20,59,7,23,14,5,27,6],[2028,11,10,5,5,8,7,24,15,5,27,16],[2028,11,12,6,3,42,7,26,17,5,27,35],[2028,11,14,7,2,13,7,28,19,5,27,53],[2029,0,20,11,6,16,9,6,1,6,2,1],[2029,0,21,11,18,9,9,7,2,6,2,5],[2029,0,25,1,6,30,9,11,6,6,2,18],[2029,0,26,1,19,10,9,12,7,6,2,21],[2029,0,27,2,2,13,9,13,8,6,2,24],[2029,0,31,3,28,20,9,17,12,6,2,33],[2029,1,1,4,13,3,9,18,13,6,2,35],[2029,1,2,4,27,49,9,19,13,6,2,36],[2029,1,3,5,12,30,9,20,14,6,2,38],[2029,1,6,6,25,18,9,23,17,6,2,41],[2029,1,7,7,9,0,9,24,18,6,2,41],[2029,1,8,7,22,25,9,25,18,6,2,42],[2029,3,23,3,24,9,0,8,54,5,26,23],[2029,3,24,4,8,14,0,9,52,5,26,16],[2029,3,25,4,22,45,0,10,51,5,26,9],[2029,3,26,5,7,38,0,11,49,5,26,1],[2029,3,27,5,22,45,0,12,47,5,25,54],[2029,3,28,6,7,57,0,13,46,5,25,47],[2029,3,29,6,23,5,0,14,44,5,25,40],[2029,3,30,7,7,58,0,15,42,5,25,33],[2029,4,1,7,22,30,0,16,40,5,25,26],[2029,4,2,8,6,35,0,17,39,5,25,20],[2029,4,3,8,20,11,0,18,37,5,25,13],[2029,4,4,9,3,19,0,19,35,5,25,7],[2029,4,9,11,4,30,0,24,25,5,24,36],[2029,4,10,11,16,22,0,25,23,5,24,30],[2029,4,15,1,16,26,1,0,13,5,24,3],[2029,4,16,1,28,47,1,1,11,5,23,58],[2029,4,22,4,17,56,1,6,57,5,23,32],[2029,4,23,5,2,12,1,7,55,5,23,28],[2029,4,24,5,16,46,1,8,52,5,23,24],[2029,4,25,6,1,33,1,9,50,5,23,21],[2029,4,26,6,16,26,1,10,48,5,23,17],[2029,4,27,7,1,18,1,11,45,5,23,14],[2029,4,28,7,16,0,1,12,43,5,23,11],[2029,4,29,8,0,25,1,13,40,5,23,8],[2029,4,30,8,14,28,1,14,38,5,23,6],[2029,4,31,8,28,6,1,15,35,5,23,3],[2029,5,5,11,0,52,1,20,23,5,22,53],[2029,5,6,11,12,48,1,21,20,5,22,52],[2029,5,7,11,24,41,1,22,18,5,22,51],[2029,5,17,4,0,45,2,1,51,5,22,48],[2029,5,18,4,14,31,2,2,48,5,22,49],[2029,5,20,5,12,38,2,4,43,5,22,51],[2029,5,21,5,26,56,2,5,40,5,22,52],[2029,5,22,6,11,22,2,6,37,5,22,54],[2029,5,23,6,25,50,2,7,34,5,22,55],[2029,5,24,7,10,17,2,8,32,5,22,57],[2029,5,25,7,24,36,2,9,29,5,22,59],[2029,5,26,8,8,43,2,10,26,5,23,1],[2029,5,27,8,22,33,2,11,23,5,23,3],[2029,6,2,10,26,48,2,16,9,5,23,18],[2029,6,3,11,8,52,2,17,6,5,23,21],[2029,6,8,1,8,48,2,21,52,5,23,40],[2029,6,9,1,21,9,2,22,50,5,23,44],[2029,6,14,3,27,10,2,27,36,5,24,8],[2029,10,16,11,4,7,6,29,41,6,16,43],[2029,10,17,11,16,7,7,0,42,6,16,56],[2029,10,21,1,3,36,7,4,44,6,17,47],[2029,10,22,1,15,32,7,5,45,6,18,0],[2029,10,23,1,27,32,7,6,45,6,18,13],[2029,10,28,4,0,15,7,11,49,6,19,17],[2029,10,30,4,27,27,7,13,51,6,19,42],[2029,11,1,5,11,38,7,14,51,6,19,54],[2029,11,2,5,26,11,7,15,52,6,20,7],[2029,11,3,6,11,1,7,16,53,6,20,19],[2029,11,5,7,11,6,7,18,55,6,20,44],[2029,11,6,7,26,4,7,19,56,6,20,56],[2029,11,10,9,22,37,7,24,0,6,21,45],[2029,11,11,10,5,41,7,25,1,6,21,57],[2029,11,12,10,18,22,7,26,2,6,22,9]];
 var VSIG='data:image/png;base64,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';
 var VRK={0:['रविवार','सायं लगभग 04:30 से 06:00 बजे तक'],1:['सोमवार','प्रातः लगभग 07:30 से 09:00 बजे तक (सर्दियों में ~08:30 से 09:55 तक)'],2:['मंगलवार','दोपहर लगभग 03:00 से 04:30 बजे तक'],3:['बुधवार','दोपहर लगभग 12:10 से 01:35 बजे तक'],4:['गुरुवार','दोपहर लगभग 01:35 से 03:00 बजे तक'],5:['शुक्रवार','प्रातः लगभग 10:30 से 12:00 बजे तक'],6:['शनिवार','प्रातः लगभग 09:00 से 10:30 बजे तक']};
-var VST={ok:'✅ त्रिबल शुद्ध',bad:'❌ त्रिबल अशुद्ध',mix:'⚠️ एक पक्ष शुद्ध, एक अशुद्ध'};
+var VST={ok:'✔ शुभ — त्रिबल शुद्ध',bad:'✖ अशुभ — त्रिबल अशुद्ध',mix:'⚠️ एक पक्ष शुद्ध, एक अशुद्ध'};
 var VMAP={},VLIST=[],VMENTS=[],i0;
 for(i0=0;i0<36;i0++)VMENTS.push([]);
 VR.forEach(function(r){var mi=(r[0]-2027)*12+r[1],wd=new Date(r[0],r[1],r[2]).getDay();
@@ -1640,7 +1640,7 @@ var VBB=-1,VGB=-1,VCMI=0,VCD=null,VLMI=0;
 function p2(n){return (n<10?'0':'')+n}
 function vtxt(r,d,m){return RS[r]+' '+p2(d)+'°'+p2(m)+"′"}
 function okp(b,r){return [4,8,12].indexOf(pos(b,r))<0}
-function vbadge(ok){return ok?'<span class="mz-st ok">✅ अनुकूल</span>':'<span class="mz-st bad">❌ 4/8/12वाँ — वर्जित</span>'}
+function vbadge(ok){return ok?'<span class="mz-st ok">✔ शुभ — अनुकूल</span>':'<span class="mz-st bad">✖ अशुभ — 4/8/12वाँ, वर्जित</span>'}
 function vBoy(e){if(VBB<0)return null;var c=okp(VBB,e.c),s=okp(VBB,e.s);return {c:c,s:s,ok:c&&s}}
 function vGirl(e){if(VGB<0)return null;var c=okp(VGB,e.c),g=okp(VGB,e.g);return {c:c,g:g,ok:c&&g}}
 function vState(e){var b=vBoy(e),g=vGirl(e),a=[];if(b)a.push(b.ok);if(g)a.push(g.ok);if(!a.length)return null;
@@ -1687,7 +1687,7 @@ function vDetail(){
  h+='<div class="mz-row"><b>इस दिन शुभ जन्म राशियाँ (4/8/12वाँ न हो):</b><br><small style="color:var(--m)">चंद्र बल (वर-कन्या): '+favs(e.c)+'<br>सूर्य बल (वर): '+favs(e.s)+'<br>गुरु बल (कन्या): '+favs(e.g)+'</small></div>';
  var st=vState(e),rl;
  if(b&&g)rl='<div class="mz-fl"><b>त्रिबल मिलान (वर + वधू):</b><br><span class="mz-st '+st+'">'+VST[st]+'</span></div>';
- else if(b||g)rl='<div class="mz-fl"><b>'+(b?'वर':'वधू')+' की जाँच:</b><br><span class="mz-st '+st+'">'+(st==='ok'?'✅ बल शुद्ध':'❌ बल अशुद्ध')+'</span><br><small style="color:var(--m)">पूरे मिलान के लिए '+(b?'वधू':'वर')+' की राशि भी चुनें।</small></div>';
+ else if(b||g)rl='<div class="mz-fl"><b>'+(b?'वर':'वधू')+' की जाँच:</b><br><span class="mz-st '+st+'">'+(st==='ok'?'✔ शुभ — बल शुद्ध':'✖ अशुभ — बल अशुद्ध')+'</span><br><small style="color:var(--m)">पूरे मिलान के लिए '+(b?'वधू':'वर')+' की राशि भी चुनें।</small></div>';
  else rl='<div class="mz-fl mz-hint">ऊपर वर और वधू की जन्म राशि चुनें — त्रिबल (4/8/12वाँ न हो) अपने आप जाँच लिया जाएगा।</div>';
  h+='<div class="mz-row mz-fin">'+rl+'<div class="mz-fr"><img class="mz-sg" src="'+VSIG+'" alt="Dhanesh Kumar Signature"><span class="mz-nm">Dhanesh Kumar</span></div></div>';
  h+='<div class="mz-note"><b>नियम:</b> वर के लिए चंद्र व सूर्य बल तथा कन्या के लिए चंद्र व गुरु बल में जन्म राशि से 4, 8 या 12वाँ स्थान वर्जित है। अंतिम निर्णय से पहले लग्न, नक्षत्र और कुंडली मिलान पंडित जी से कराएँ।</div>';
@@ -2485,7 +2485,7 @@ var D=RAW.map(function(r){return{y:r[0],m:r[1],d:r[2],wd:r[3],pk:r[4],ti:r[5],nk
 var MAP={},MI={};D.forEach(function(e){MAP[e.mi+'-'+e.d]=e;(MI[e.mi]=MI[e.mi]||[]).push(e)});
 var NM=60,YC={};D.forEach(function(e){YC[e.y]=(YC[e.y]||0)+1});
 var RK={1:['सोमवार','प्रातः ~07:30 से 09:00 बजे तक'],2:['मंगलवार','दोपहर ~03:00 से 04:30 बजे तक'],3:['बुधवार','दोपहर ~12:10 से 01:35 बजे तक'],4:['गुरुवार','दोपहर ~01:35 से 03:00 बजे तक'],5:['शुक्रवार','प्रातः ~10:30 से 12:00 बजे तक'],6:['शनिवार','प्रातः ~09:00 से 10:30 बजे तक'],0:['रविवार','सायं ~04:30 से 06:00 बजे तक']};
-var CBT={ok:'✅ चंद्र शुद्धि अनुकूल',bad:'❌ चंद्रमा 4/8/12वां — वर्जित'};
+var CBT={ok:'✔ शुभ — चंद्र शुद्धि अनुकूल',bad:'✖ अशुभ — चंद्रमा 4/8/12वां, वर्जित'};
 function pos(b,m){return((m-b+12)%12)+1}
 function cb(e,b){return[4,8,12].indexOf(pos(b,RS.indexOf(e.mr)))>=0?'bad':'ok'}
 function shud(e){var m=RS.indexOf(e.mr);return RS.filter(function(r,i){return[4,8,12].indexOf(pos(i,m))<0})}
@@ -2771,7 +2771,7 @@ big.addEventListener('click',function(){var o=cont.style.display==='none';cont.s
 var YK=null,CMI=0,CD=null,RB=-1;
 function pos(b,m){return((m-b+12)%12)+1}
 function cbs(e,b){var bad=0;e[11].forEach(function(r){if([4,8,12].indexOf(pos(b,r))>=0)bad++});return bad===0?'ok':(bad===e[11].length?'bad':'mix')}
-var CBT={ok:'✅ चंद्र शुद्धि अनुकूल',mix:'⚠️ दिन के एक भाग में चंद्रमा 4/8/12वां',bad:'❌ चंद्रमा 4/8/12वां — वर्जित'};
+var CBT={ok:'✔ शुभ — चंद्र शुद्धि अनुकूल',mix:'ठीक — दिन के एक भाग में चंद्रमा 4/8/12वां',bad:'✖ अशुभ — चंद्रमा 4/8/12वां, वर्जित'};
 function top(){return '<div class="mz-top"><img class="mz-plg" src="'+LOGO+'" alt="Royal Pandit"><span class="mz-tag">Royal Pandit</span><button type="button" class="mz-sh">🔗 शेयर करें</button></div>'}
 function sigBox(){if(!SIG){var s=document.querySelector('img.mz-sg');SIG=s?s.src:''}return '<div class="mz-fr"><img class="mz-sg" src="'+SIG+'" alt="Dhanesh Kumar Signature"><span class="mz-nm">Dhanesh Kumar</span></div>'}
 function firstIn(m){var L=MLIST[YK][m];return L&&L.length?L[0][2]:null}
@@ -2983,7 +2983,7 @@ function inl(src,dst){
 function render(box){
  var r=box.getBoundingClientRect(),w=Math.ceil(r.width),h=Math.ceil(r.height),sc=Math.min(2,Math.max(1,3000/Math.max(w,h)));
  var cl=box.cloneNode(true);inl(box,cl);
- Array.prototype.forEach.call(cl.querySelectorAll('.mz-sh,button,select,input,.mz-nxt'),function(x){if(x.classList.contains('mz-sh'))x.remove()});
+ Array.prototype.forEach.call(cl.querySelectorAll('.mz-sh,button,select,input,.mz-nxt'),function(x){if(x.classList.contains('mz-sh')||x.classList.contains('lg-tg'))x.remove()});
  var imgs=Array.prototype.slice.call(cl.querySelectorAll('img'));
  return Promise.all(imgs.map(toData)).then(function(){
   var bg=getComputedStyle(document.body).backgroundColor||'#fff';
@@ -3018,5 +3018,167 @@ document.addEventListener('click',function(ev){
 },true);
 })();
 </script>
+
+<!-- ===== लग्न सारणी (Ghantel, चूरू · 2027–2031) + चौघड़िया: सभी मुहूर्त कार्डों में ===== -->
+<style>
+.lg-row{border-left:4px solid #e08a00;padding-left:10px}
+.lg-leg{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0;font:600 12px 'Noto Sans Devanagari',sans-serif;color:var(--m);align-items:center}
+.lg-i{display:inline-block;min-width:22px;height:22px;line-height:22px;border-radius:11px;text-align:center;color:#fff;font:800 12.5px 'Noto Sans Devanagari',sans-serif;padding:0 7px;vertical-align:middle;box-sizing:border-box}
+.lg-i.g{background:#1d9a4b}.lg-i.o{background:#ff8a00}.lg-i.r{background:#d7261e}
+.lg-who{margin:4px 0;font-size:13px;line-height:1.6}
+.lg-bx{margin:8px 0;padding:8px 10px;border-radius:12px;background:rgba(224,138,0,.08);border:1px solid var(--gd)}
+.lg-bx h5{margin:0 0 5px;font:800 13px 'Noto Sans Devanagari',sans-serif;color:var(--a2)}
+.lg-w1{margin:4px 0;font-size:13px;line-height:1.6}
+.lg-pb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.lg-tm{padding:6px 8px;border-radius:10px;border:2px solid var(--gd);background:var(--s);color:var(--t);font:600 14px 'Noto Sans Devanagari',sans-serif}
+.lg-pr{margin-top:6px;font-size:13px;line-height:1.8}
+.lg-tg{margin:6px 0;padding:7px 14px;border-radius:999px;border:2px solid var(--gd);background:var(--s);color:var(--a2);font:700 13px 'Noto Sans Devanagari',sans-serif;cursor:pointer}
+.lg-ln{margin:6px 0;padding:6px 9px;border-radius:10px;border-left:4px solid #999;background:rgba(128,128,128,.07)}
+.lg-ln.g{border-left-color:#1d9a4b;background:rgba(29,154,75,.09)}.lg-ln.o{border-left-color:#ff8a00;background:rgba(255,138,0,.10)}.lg-ln.r{border-left-color:#d7261e;background:rgba(215,38,30,.08)}
+.lg-lh{font-size:13.5px;line-height:1.7}.lg-lh small{color:var(--m)}
+.lg-wy{font-size:12px;color:#b1201a;margin:2px 0 0;line-height:1.5}
+.lg-cc{margin-top:4px;display:flex;flex-wrap:wrap;gap:5px}
+.lg-ch{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 3px;border-radius:999px;border:1px solid var(--gd);font:600 12px 'Noto Sans Devanagari',sans-serif;background:var(--s)}
+.lg-ch .lg-i{min-width:18px;height:18px;line-height:18px;font-size:11px;padding:0 5px}
+.lg-nt{display:block;margin-top:6px;color:var(--m);font-size:12px;line-height:1.55}
+</style>
+<script>
+(function(){
+var P=window.PG;if(!P||!P.lagnaAt||!P.panchang)return;
+var MN=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+var RS=['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुंभ','मीन'];
+var LATL=28.3,LONL=74.9667,IST=19800000,MIN=6e4;
+/* PDF (ग्राम Ghantel, चूरू): 28°18' N · 74°58' E · IST */
+var NAT=['चर','स्थिर','द्वि','चर','स्थिर','द्वि','चर','स्थिर','द्वि','चर','स्थिर','द्वि'];
+var LBL=['सामान्य / क्रूर','अत्यंत शुभ','शुभ','मध्यम / शुभ','मध्यम','शुभ','शुभ','मध्यम','अत्यंत शुभ','सामान्य','मध्यम','मध्यम / शुभ'];
+function mk(g,o){var a=[];for(var i=0;i<12;i++)a.push(g.indexOf(i)>=0?'g':(o.indexOf(i)>=0?'o':'r'));return a}
+var KT={
+ GEN:mk([1,2,5,6,8],[3,4,7,10,11]),
+ VV:mk([1,2,5,6,8],[3,11]),
+ JW:mk([1,4,7,10],[2,3,5,6,8,11]),
+ VH:mk([0,3,6,9],[1,2,4,5,7,8,10,11]),
+ GP:mk([1,4,7],[2,3,5,6,8,10,11]),
+ VP:mk([1,2,4,5,6,7],[3,8,10,11]),
+ GR:mk([1,4,7,10],[0,2,3,5,6,8,9,11])};
+var KR={
+ GEN:'वृषभ, मिथुन, कन्या, तुला, धनु शुभ · कर्क, सिंह, वृश्चिक, कुंभ, मीन ठीक · मेष व मकर मांगलिक कार्यों में त्याज्य',
+ VV:'वृषभ, मिथुन, कन्या, तुला, धनु शुभ · कर्क, मीन ठीक · मेष, सिंह, वृश्चिक, मकर, कुंभ विवाह में त्याज्य',
+ JW:'स्थिर लग्न (वृषभ, सिंह, वृश्चिक, कुंभ) शुभ · द्विस्वभाव व चर ठीक · मेष, मकर त्याज्य',
+ VH:'चर लग्न (मेष, कर्क, तुला, मकर) शुभ · बाकी लग्न ठीक',
+ GP:'स्थिर लग्न वृषभ, सिंह, वृश्चिक शुभ · कुंभ, द्विस्वभाव व कर्क, तुला ठीक · मेष, मकर त्याज्य',
+ VP:'वृषभ, मिथुन, कन्या, तुला, सिंह, वृश्चिक शुभ · कर्क, धनु, कुंभ, मीन ठीक · मेष, मकर त्याज्य',
+ GR:'स्थिर लग्न (वृषभ, सिंह, वृश्चिक, कुंभ) शुभ · चर व द्विस्वभाव ठीक'};
+var BX={
+ 'mz-dt':{k:'GEN',n:'जातकर्म / नामकरण',p:[['mz-r','']]},
+ 'jw-dt':{k:'JW',n:'जलवा पूजन',p:[['jw-r','']]},
+ 'vh-dt':{k:'VH',n:'वाहन खरीद',p:[['vh-r','']]},
+ 'ag-dt':{k:'GEN',n:'अग्निवास / हवन',p:[['ag-r','यजमान']]},
+ 'vv-dt':{k:'VV',n:'विवाह',p:[['vv-boy','वर'],['vv-girl','वधू']]},
+ 'gp-dt':{k:'GP',n:'गृह प्रवेश',p:[['gp-r','यजमान']],star:1},
+ 'jg-dt':{k:'GP',n:'जीर्णगृह प्रवेश',p:[['jg-r','यजमान']],star:1},
+ 'vp-dt':{k:'VP',n:'व्यापार प्रारंभ',p:[['vp-r','स्वामी']]},
+ 'gr-dt':{k:'GR',n:'गृहारंभ (नींव)',p:[['gr-r','गृह स्वामी']]},
+ 'yg-dt':{k:'GEN',n:'शुभ योग',p:[['yg-r','']]}};
+var NI={'mz-r':'nm-mz-r','jw-r':'nm-jw-r','vh-r':'nm-vh-r','ag-r':'nm-ag-r','vv-boy':'nm-vv-boy','vv-girl':'nm-vv-girl','gp-r':'gp-nm','jg-r':'jg-nm','vp-r':'vp-nm','gr-r':'gr-nm'};
+var CS={'अमृत':'g','शुभ':'g','लाभ':'g','चर':'o','उद्वेग':'r','रोग':'r','काल':'r'};
+var PROBE={},OPEN={},CACHE={};
+function esc(x){return String(x).replace(/[<>&"]/g,'')}
+function T(ms){return P.fmt(ms)}
+function T24(ms,d0){return ms-d0>=864e5?'24:00':P.fmt(ms)}
+function ic(s){return '<span class="lg-i '+s+'">'+(s==='g'?'✔':(s==='o'?'ठीक':'✖'))+'</span>'}
+function ST(s){return s==='g'?'शुभ':(s==='o'?'ठीक':'अशुभ')}
+/* ---- एक दिन का डेटा: लग्न (00:00–24:00, PDF जैसा) + चौघड़िया + राहुकाल ---- */
+function dayData(y,m,d){var key=y+'-'+m+'-'+d;if(CACHE[key])return CACHE[key];
+ var d0=Date.UTC(y,m-1,d)-IST,d1=d0+864e5,lag=[],last=-1,st=d0,t;
+ for(t=d0;t<d1;t+=MIN){var l=P.lagnaAt(t,LATL,LONL);if(l!==last){if(last>=0)lag.push({li:last,a:st,b:t});last=l;st=t}}
+ lag.push({li:last,a:st,b:d1});
+ lag.forEach(function(g){var mr=Math.floor(P.sidMoon(P.ms2jd((g.a+g.b)/2))/30)%12;g.mr=mr;g.mh=((mr-g.li+12)%12)+1});
+ var pv=new Date(Date.UTC(y,m-1,d-1)),pP=P.panchang(pv.getUTCFullYear(),pv.getUTCMonth()+1,pv.getUTCDate()),cP=P.panchang(y,m,d);
+ var cho=[].concat(pP.choNight,cP.choDay,cP.choNight).map(function(c){return{n:c.n,a:c.a,b:c.b}}).filter(function(c){return c.b>d0&&c.a<d1}).sort(function(x,z){return x.a-z.a});
+ for(var i=1;i<cho.length;i++)if(Math.abs(cho[i].a-cho[i-1].b)<5*MIN)cho[i-1].b=cho[i].a;
+ cho[0].a=Math.max(cho[0].a,d0);cho[cho.length-1].b=Math.min(cho[cho.length-1].b,d1);
+ if(cho[0].a>d0)cho[0].a=d0;if(cho[cho.length-1].b<d1)cho[cho.length-1].b=d1;
+ return CACHE[key]={d0:d0,d1:d1,lag:lag,cho:cho,ss:cP.sunset,rahu:cP.rahu}}
+/* ---- लग्न का स्तर: PDF नियम + व्यक्ति की राशि से अष्टम + चंद्रमा की स्थिति ---- */
+function lagSt(kind,g,ps,star){var b=KT[kind][g.li],why=[],best=0;
+ ps.forEach(function(p){if(p.ri>=0){var h=((g.li-p.ri+12)%12)+1;
+  if(h===8){b='r';why.push((p.who?p.who+' ':'')+'राशि '+RS[p.ri]+' से अष्टम लग्न — वर्जित')}
+  else if(star&&NAT[g.li]==='स्थिर'&&[2,5,7,11].indexOf(h)>=0&&b==='g')best=1}});
+ if(g.mh===8){b='r';why.push('चंद्रमा लग्न से 8वें भाव में — वर्जित')}
+ else if(g.mh===6||g.mh===12){if(b==='g')b='o';why.push('चंद्रमा लग्न से '+g.mh+'वें भाव में — बल कमज़ोर')}
+ return{s:b,why:why,best:best}}
+function persons(id){var out=[];BX[id].p.forEach(function(x){var s=document.getElementById(x[0]),ri=s?+s.value:-1,ni=NI[x[0]]?document.getElementById(NI[x[0]]):null;out.push({who:x[1],ri:isNaN(ri)?-1:ri,nm:ni?ni.value.trim():''})});return out}
+function prep(id,D){var cfg=BX[id],ps=persons(id);D.lag.forEach(function(g){var x=lagSt(cfg.k,g,ps,cfg.star);g.st=x.s;g.why=x.why;g.best=x.best});return ps}
+function combine(a,b){return(a==='r'||b==='r')?'r':((a==='g'&&b==='g')?'g':'o')}
+function inRahu(D,a,b){return D.rahu&&a<D.rahu[1]&&b>D.rahu[0]}
+/* ---- सर्वोत्तम समय: लग्न व चौघड़िया दोनों शुभ, राहुकाल छोड़कर ---- */
+function windows(D){var res=[];
+ D.lag.forEach(function(g){D.cho.forEach(function(c){var a=Math.max(g.a,c.a),b=Math.min(g.b,c.b);if(b-a<5*MIN)return;
+  var s=combine(g.st,CS[c.n]),parts=[[a,b]];
+  if(inRahu(D,a,b)){parts=[];if(a<D.rahu[0])parts.push([a,Math.min(b,D.rahu[0])]);if(b>D.rahu[1])parts.push([Math.max(a,D.rahu[1]),b])}
+  parts.forEach(function(p){if(p[1]-p[0]>=10*MIN)res.push({a:p[0],b:p[1],s:s,l:g.li,c:c.n})})})});
+ res.sort(function(x,z){return x.a-z.a});
+ var out=[];res.forEach(function(w){var p=out[out.length-1];if(p&&p.s===w.s&&p.l===w.l&&p.c===w.c&&Math.abs(p.b-w.a)<2*MIN)p.b=w.b;else out.push(w)});return out}
+function findAt(arr,ms){for(var i=0;i<arr.length;i++)if(ms>=arr[i].a&&ms<arr[i].b)return arr[i];return null}
+function probeHtml(D,ms){var g=findAt(D.lag,ms),c=findAt(D.cho,ms);if(!g||!c)return '';
+ var cs=CS[c.n],r=inRahu(D,ms,ms+1),ov=combine(g.st,cs);if(r)ov='r';
+ var h='⏱ <b>'+T(ms)+'</b> पर — लग्न: <b>'+RS[g.li]+'</b> '+ic(g.st)+' · चौघड़िया: <b>'+c.n+'</b> '+ic(cs);
+ if(r)h+=' · <b style="color:#b1201a">राहुकाल</b> '+ic('r');
+ h+='<br>कुल निर्णय: '+ic(ov)+' <b>'+ST(ov)+'</b>';
+ if(g.why.length)h+='<br><small style="color:#b1201a">'+g.why.join(' · ')+'</small>';
+ return h}
+function nowIST(){var n=new Date(Date.now()+IST);return[n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate(),n.getUTCHours(),n.getUTCMinutes()]}
+function pad(n){return(n<10?'0':'')+n}
+function build(id,y,m,d){
+ var cfg=BX[id],D=dayData(y,m,d),kind=cfg.k,ps=prep(id,D);
+ var h='<div class="mz-row lg-row" data-b="'+id+'" data-y="'+y+'" data-m="'+m+'" data-d="'+d+'"><b>🕉️ लग्न एवं चौघड़िया — '+cfg.n+' (GHANTEL, चूरू)</b>';
+ var pl=ps.filter(function(p){return p.ri>=0||p.nm}).map(function(p){return '👤 '+(p.who?p.who+': ':'')+(p.nm?'<b>'+esc(p.nm)+'</b>':'')+(p.ri>=0?(p.nm?' · ':'')+'राशि <b>'+RS[p.ri]+'</b>':'')});
+ h+='<div class="lg-who">'+(pl.length?pl.join('<br>'):'<small style="color:var(--m)">ऊपर नाम / जन्म-राशि चुनिए — अष्टम लग्न की जाँच व्यक्ति के अनुसार अपने-आप हो जाएगी।</small>')+'</div>';
+ h+='<div class="lg-leg"><span>'+ic('g')+' यहाँ केवल शुभ लग्न व शुभ चौघड़िया दिखाए गए हैं</span></div>';
+ /* सर्वोत्तम समय */
+ var W=windows(D),G=W.filter(function(w){return w.s==='g'}),O=W.filter(function(w){return w.s==='o'});
+ var show=G;
+ h+='<div class="lg-bx"><h5>🌟 '+(G.length?'सर्वोत्तम समय — लग्न व चौघड़िया दोनों शुभ':'इस दिन कोई पूर्ण शुभ समय नहीं मिला')+'</h5>';
+ if(!show.length)h+='<div class="lg-w1">इस दिन राहुकाल छोड़कर शुभ लग्न और शुभ चौघड़िया का मेल नहीं मिला। गोधूलि बेला का विकल्प देखें।</div>';
+ show.slice(0,8).forEach(function(w){h+='<div class="lg-w1">'+ic(w.s)+' <b>'+T(w.a)+' – '+T24(w.b,D.d0)+'</b> <small>'+RS[w.l]+' लग्न · '+w.c+' चौघड़िया</small></div>'});
+ if(show.length>8)h+='<div class="lg-w1"><small>… और '+(show.length-8)+' समय नीचे सारणी में</small></div>';
+ h+='<small class="lg-nt">राहुकाल ('+T(D.rahu[0])+'–'+T(D.rahu[1])+') छोड़ा गया है।</small></div>';
+ /* समय चुनें */
+ var nw=nowIST(),today=(nw[0]===y&&nw[1]===m&&nw[2]===d),pv=PROBE[id]!==undefined?PROBE[id]:(today?pad(nw[3])+':'+pad(nw[4]):'');
+ h+='<div class="lg-bx"><h5>⏱ उस समय कौन-सा लग्न व चौघड़िया चल रहा है?</h5><div class="lg-pb"><label>समय चुनें:</label><input type="time" class="lg-tm" value="'+pv+'" aria-label="समय चुनें"></div><div class="lg-pr">'+(pv?probeHtml(D,D.d0+(+pv.slice(0,2)*60+ +pv.slice(3,5))*MIN):'<small style="color:var(--m)">ऊपर समय चुनिए।</small>')+'</div></div>';
+ /* सारणी */
+ var op=OPEN[id]!==false;
+ h+='<button type="button" class="lg-tg">'+(op?'▲ शुभ लग्न व चौघड़िया छुपाएँ':'▼ शुभ लग्न व शुभ चौघड़िया देखें')+'</button>';
+ h+='<div class="lg-tbl" style="display:'+(op?'block':'none')+'"><div class="lg-w1"><b>शुभ लग्न सारणी (00:00–24:00 IST)</b> — केवल शुभ लग्न, और उनके भीतर चल रहे शुभ चौघड़िया (अमृत · शुभ · लाभ)</div>';
+ D.lag.filter(function(g){return g.st==='g'}).forEach(function(g){
+  h+='<div class="lg-ln '+g.st+'"><div class="lg-lh">'+ic(g.st)+' <b>'+RS[g.li]+'</b> <small>('+NAT[g.li]+' · '+LBL[g.li]+')</small> &nbsp;<b>'+T(g.a)+'–'+T24(g.b,D.d0)+'</b>'+(g.best?' <small style="color:#12713a">★ राशि से सर्वश्रेष्ठ स्थान</small>':'')+'</div>';
+  if(g.why.length)h+='<div class="lg-wy">'+g.why.join(' · ')+'</div>';
+  h+='<div class="lg-cc">';var nc=0;
+  D.cho.forEach(function(c){var a=Math.max(g.a,c.a),b=Math.min(g.b,c.b);if(b-a<MIN||CS[c.n]!=='g')return;nc++;h+='<span class="lg-ch">'+ic(CS[c.n])+T(a)+'–'+T24(b,D.d0)+' '+c.n+'</span>'});
+  if(!nc)h+='<span class="lg-ch" style="color:var(--m)">इस लग्न में कोई शुभ चौघड़िया नहीं</span>';
+  h+='</div></div>'});
+ if(!D.lag.some(function(g){return g.st==='g'}))h+='<div class="lg-w1">इस दिन नियम/राशि के अनुसार कोई शुभ लग्न नहीं मिला।</div>';
+ h+='<div class="lg-w1">🐄 <b>गोधूलि बेला (विकल्प):</b> सूर्यास्त '+T(D.ss)+' के आसपास ('+T(D.ss-12*MIN)+'–'+T(D.ss+12*MIN)+') — शुद्ध लग्न न मिले तो।</div></div>';
+ h+='<small class="lg-nt"><b>नियम:</b> '+KR[kind]+'। अष्टम लग्न (व्यक्ति की राशि से 8वाँ) वर्जित; चंद्रमा लग्न से 8वें भाव में हो तो अशुभ, 6/12वें में हो तो बल कमज़ोर। चौघड़िया: अमृत, शुभ, लाभ = शुभ · चर = ठीक · उद्वेग, रोग, काल = अशुभ। आधार: Ghantel चूरू 5 वर्षीय लग्न सारणी (2027–2031)। मंगल/शनि आदि पाप ग्रहों की 7वें/8वें भाव शुद्धि की पुष्टि पंडित जी से अवश्य करें।</small></div>';
+ return h}
+function hdate(box){var h3=box.querySelector('h3');if(!h3)return null;var mm=h3.textContent.match(/(\d{1,2})\s+(\S+)\s+(20\d\d)/);if(!mm)return null;var mi=MN.indexOf(mm[2]);if(mi<0)return null;return[+mm[3],mi+1,+mm[1]]}
+function decorate(id,force){var box=document.getElementById(id);if(!box)return;var old=box.querySelector('.lg-row'),dt=hdate(box);
+ if(!dt){if(old)old.remove();return}
+ if(old&&!force)return;if(old)old.remove();
+ var h;try{h=build(id,dt[0],dt[1],dt[2])}catch(e){return}
+ var fin=box.querySelector('.mz-fin');if(fin)fin.insertAdjacentHTML('beforebegin',h);else box.insertAdjacentHTML('beforeend',h)}
+var ids=Object.keys(BX);
+ids.forEach(function(id){var b=document.getElementById(id);if(!b)return;new MutationObserver(function(){decorate(id)}).observe(b,{childList:true});decorate(id)});
+/* नाम बदलने पर (राशि वही रहे तब भी) ताज़ा करें */
+var tmr=null;document.addEventListener('input',function(e){var t=e.target;if(!t||!t.classList)return;
+ if(t.classList.contains('lg-tm')){var row=t.closest('.lg-row');if(!row)return;var id=row.getAttribute('data-b');PROBE[id]=t.value;
+  var D=dayData(+row.getAttribute('data-y'),+row.getAttribute('data-m'),+row.getAttribute('data-d')),pr=row.querySelector('.lg-pr');prep(id,D);
+  if(pr)pr.innerHTML=t.value?probeHtml(D,D.d0+(+t.value.slice(0,2)*60+ +t.value.slice(3,5))*MIN):'<small style="color:var(--m)">ऊपर समय चुनिए।</small>';return}
+ if(t.closest&&t.closest('#muhurat')){clearTimeout(tmr);tmr=setTimeout(function(){ids.forEach(function(id){var b=document.getElementById(id);if(b&&b.querySelector('.lg-row'))decorate(id,true)})},250)}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.lg-tg');if(!b)return;var row=b.closest('.lg-row'),t=row.querySelector('.lg-tbl'),id=row.getAttribute('data-b'),o=t.style.display==='none';t.style.display=o?'block':'none';OPEN[id]=o;b.textContent=o?'▲ शुभ लग्न व चौघड़िया छुपाएँ':'▼ शुभ लग्न व शुभ चौघड़िया देखें'});
+window.LGX={dayData:dayData,lagSt:lagSt,windows:windows,KT:KT,build:build,probeHtml:probeHtml,CS:CS};
+})();
+</script>
+
 </body>
 </html>
