@@ -2636,11 +2636,12 @@ decorAll();
 <script>document.getElementById('nmh').addEventListener('click',function(e){e.preventDefault();var m=document.getElementById('muhurat');m.style.display='block';setTimeout(function(){var y=m.getBoundingClientRect().top+window.pageYOffset-(document.getElementById('nav').offsetHeight+10);window.scrollTo({top:y,behavior:'smooth'})},40)});</script>
 <script>
 (function(){
-var PAY='https://rzp.io/rzp/Xgex80O',MAIL='www.royalpandit@gmail.com',KEY='rp_mu_ok',PEND='rp_mu_pend',USR='rp_mu_user',DAYS=30,FREE='mz-vivah-big';
+var PAY='https://rzp.io/rzp/Xgex80O',PAYS={'mz-vivah-big':'https://rzp.io/rzp/zqQl5c1'},MAIL='www.royalpandit@gmail.com',KEY='rp_mu_ok',PEND='rp_mu_pend',USR='rp_mu_user',DAYS=30;
+function payUrl(id){return PAYS[id]||PAY}
 var sec=document.getElementById('muhurat');if(!sec)return;
 function $(s,r){return (r||document).querySelector(s)}
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(x){return null}}
-function tiles(){return Array.prototype.slice.call(sec.querySelectorAll('.mz-big')).filter(function(b){return b.id!==FREE})}
+function tiles(){return Array.prototype.slice.call(sec.querySelectorAll('.mz-big'))}
 function title(b){var x=b&&b.querySelector('.mz-bt b');return x?x.textContent.trim():'मुहूर्त'}
 function unlocked(id){if(isAdmin())return true;var o=ls(KEY)||{};return !!(o[id]&&o[id]>Date.now())}
 function unlock(id){var o=ls(KEY)||{};o[id]=Date.now()+DAYS*864e5;ls(KEY,o);badges()}
@@ -2686,7 +2687,7 @@ $('#mzg-go').onclick=function(){var n=$('#mzg-n').value.trim(),p=$('#mzg-p').val
 $('#mzg-bk').onclick=function(){view(1)};
 $('#mzg-pay').onclick=function(){if(!cur)return;ls(PEND,{id:cur.id,title:cur.title,name:cur.name,phone:cur.phone,t:Date.now()});
  mail('⏳ भुगतान शुरू — '+who(cur),rec(cur,ST.start,{'ध्यान दें':'यह सिर्फ़ संकेत है कि ग्राहक भुगतान पेज पर गया। भुगतान हुआ या नहीं, इसकी अगली मेल से पता चलेगा।'}));
- var b=this;b.disabled=true;b.textContent='भुगतान पेज खुल रहा है…';setTimeout(function(){location.href=PAY},450)};
+ var b=this;b.disabled=true;b.textContent='भुगतान पेज खुल रहा है…';setTimeout(function(){location.href=payUrl(cur.id)},450)};
 function go(id){var b=document.getElementById(id);if(!b)return;sec.style.display='block';pass=id;
  setTimeout(function(){var nav=document.getElementById('nav'),y=sec.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+10);window.scrollTo({top:y,behavior:'smooth'});
   setTimeout(function(){if(!b.classList.contains('open'))b.click();pass=null;setTimeout(function(){b.scrollIntoView({behavior:'smooth',block:'center'})},700)},450)},60)}
@@ -2700,7 +2701,7 @@ $('#mzg-again').onclick=function(){var pe=ls(PEND);if(pe){cur=pe;sum('#mzg-s2',p
 $('#mzg-cancel').onclick=function(){var pe=ls(PEND);if(pe)mail('❌ भुगतान नहीं हुआ — '+who(pe),rec(pe,ST.fail,{'ध्यान दें':'ग्राहक ने भुगतान रद्द किया या पूरा नहीं किया। चाहें तो फ़ोन करके पूछ सकते हैं।'}));ls(PEND,null);hide()};
 ov.querySelector('.mzg-x').onclick=hide;ov.addEventListener('click',function(e){if(e.target===ov)hide()});addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))hide()});
 /* सेक्शन में टैप पकड़ना (वाइवाह छोड़कर) */
-sec.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mz-big');if(!b||!sec.contains(b)||b.id===FREE)return;if(pass===b.id||unlocked(b.id))return;e.stopPropagation();e.preventDefault();openGate(b)},true);
+sec.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mz-big');if(!b||!sec.contains(b))return;if(pass===b.id||unlocked(b.id))return;e.stopPropagation();e.preventDefault();openGate(b)},true);
 /* भुगतान से वापसी */
 function qp(){var q=new URLSearchParams(location.search);return {st:q.get('razorpay_payment_link_status'),pid:q.get('razorpay_payment_id')||'',lid:q.get('razorpay_payment_link_id')||''}}
 function seen(i){return (ls(SEEN)||[]).indexOf(i)>=0}
