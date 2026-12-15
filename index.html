@@ -2634,5 +2634,138 @@ decorAll();
 })();
 </script>
 <script>document.getElementById('nmh').addEventListener('click',function(e){e.preventDefault();var m=document.getElementById('muhurat');m.style.display='block';setTimeout(function(){var y=m.getBoundingClientRect().top+window.pageYOffset-(document.getElementById('nav').offsetHeight+10);window.scrollTo({top:y,behavior:'smooth'})},40)});</script>
+<script>
+(function(){
+var PAY='https://rzp.io/rzp/Xgex80O',MAIL='www.royalpandit@gmail.com',KEY='rp_mu_ok',PEND='rp_mu_pend',USR='rp_mu_user',DAYS=30,FREE='mz-vivah-big';
+var sec=document.getElementById('muhurat');if(!sec)return;
+function $(s,r){return (r||document).querySelector(s)}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(x){return null}}
+function tiles(){return Array.prototype.slice.call(sec.querySelectorAll('.mz-big')).filter(function(b){return b.id!==FREE})}
+function title(b){var x=b&&b.querySelector('.mz-bt b');return x?x.textContent.trim():'मुहूर्त'}
+function unlocked(id){if(isAdmin())return true;var o=ls(KEY)||{};return !!(o[id]&&o[id]>Date.now())}
+function unlock(id){var o=ls(KEY)||{};o[id]=Date.now()+DAYS*864e5;ls(KEY,o);badges()}
+function badges(){tiles().forEach(function(b){var t=b.querySelector('.mz-bt'),k=b.querySelector('.mzlk'),u=unlocked(b.id);if(u){if(k)k.remove();return}if(!k&&t){var s=document.createElement('span');s.className='mzlk';s.textContent='🔒 भुगतान के बाद खुलेगा';t.appendChild(s)}})}
+var Q='rp_mu_q',SEEN='rp_mu_seen',ST={start:'⏳ भुगतान पेज पर गया — भुगतान हुआ या नहीं, अभी पक्का नहीं',ok:'✅ भुगतान सफल (Razorpay ने paid बताया)',unv:'⚠️ भुगतान की पुष्टि नहीं — ग्राहक ने खुद "भुगतान हो गया" बताया',fail:'❌ भुगतान नहीं हुआ (ग्राहक ने रद्द किया)'};
+function stamp(){try{return new Date().toLocaleString('hi-IN',{timeZone:'Asia/Kolkata'})}catch(x){return new Date().toString()}}
+function send(p){var f=new URLSearchParams();f.append('_subject',p.s);f.append('_captcha','false');f.append('_template','table');Object.keys(p.d).forEach(function(k){f.append(k,p.d[k])});
+ return fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Accept':'application/json'},body:f,keepalive:true}).then(function(r){return r.json()}).then(function(j){if(!j||!(j.success===true||j.success==='true'))throw 0;ls(Q,(ls(Q)||[]).filter(function(x){return x.id!==p.id}))})}
+function mail(sub,d){var p={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),s:sub,d:d,t:Date.now()},q=ls(Q)||[];q.push(p);ls(Q,q.slice(-25));try{send(p).catch(function(){})}catch(x){}}
+function flush(){var q=(ls(Q)||[]).filter(function(x){return Date.now()-x.t<7*864e5});ls(Q,q);q.forEach(function(p){if(Date.now()-p.t>8000)try{send(p).catch(function(){})}catch(x){}})}
+function rec(c,status,x){var d={'ग्राहक का नाम':c.name,'मोबाइल नंबर':c.phone,'देखा गया मुहूर्त':c.title,'भुगतान स्थिति':status,'समय (IST)':stamp()};Object.keys(x||{}).forEach(function(k){d[k]=x[k]});return d}
+function who(c){return c.title+' — '+c.name+' ('+c.phone+')'}
+var css=document.createElement('style');css.textContent='.mzlk{display:inline-block;align-self:flex-start;margin-top:4px;padding:2px 10px;border-radius:99px;background:rgba(255,255,255,.22);font:700 11.5px "Noto Sans Devanagari",sans-serif}'
++'.mzg{position:fixed;inset:0;z-index:450;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(26,5,8,.7);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .3s}.mzg.open{opacity:1;pointer-events:auto}'
++'.mzg-b{position:relative;width:min(440px,100%);max-height:92vh;overflow:auto;background:var(--s);border:2px solid var(--gd);border-radius:28px;padding:26px 22px 22px;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:translateY(40px) scale(.86);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.25,1.05),opacity .35s}.mzg.open .mzg-b{transform:none;opacity:1}'
++'.mzg-x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--l);background:var(--bg);color:var(--a);font-size:22px;cursor:pointer}'
++'.mzg-v{display:none}.mzg-v.on{display:block;animation:mzgin .4s both}@keyframes mzgin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}'
++'.mzg-b h3{font:400 1.5rem/1.3 "Yatra One",serif;color:var(--a2);margin:0 0 6px;padding-right:40px}.mzg-b p{color:var(--m);font:400 14px/1.6 "Noto Sans Devanagari",sans-serif;margin:0 0 12px}'
++'.mzg-b label{display:block;font:700 14px "Noto Sans Devanagari",sans-serif;color:var(--a2);margin:10px 0 5px}.mzg-b input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:2px solid var(--gd);background:var(--bg);color:var(--t);font:16px "Noto Sans Devanagari",sans-serif}'
++'.mzg-m{padding:12px 14px;border-radius:14px;border:2px dashed var(--gd);background:var(--s2);color:var(--a2);font:700 15px/1.5 "Noto Sans Devanagari",sans-serif}'
++'.mzg-e{min-height:20px;color:#b3261e!important;font-size:13px!important;margin:8px 0 0!important}'
++'.mzg-btn{display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:99px;background:linear-gradient(135deg,var(--a2),var(--a));color:#fff;font:700 16px "Noto Sans Devanagari",sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(168,38,22,.3)}.mzg-btn:disabled{opacity:.6}'
++'.mzg-bk{display:block;width:100%;margin-top:8px;padding:11px;border:1.5px solid var(--l);border-radius:99px;background:transparent;color:var(--m);font:600 14px "Noto Sans Devanagari",sans-serif;cursor:pointer}'
++'.mzg-sum{border:1.5px solid var(--l);border-radius:16px;background:var(--bg);padding:6px 14px;margin:8px 0 12px}.mzg-sum div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--l);font:400 14px "Noto Sans Devanagari",sans-serif}.mzg-sum div:last-child{border:0}.mzg-sum span{color:var(--m)}.mzg-sum b{color:var(--a2);text-align:right}';
+document.head.appendChild(css);
+var ov=document.createElement('div');ov.className='mzg';ov.innerHTML='<div class="mzg-b" role="dialog" aria-modal="true" aria-label="मुहूर्त खोलें"><button type="button" class="mzg-x" aria-label="बंद करें">×</button>'
++'<div class="mzg-v on" id="mzg-1"><h3>🔒 मुहूर्त खोलें</h3><p>जानकारी भरिए। भुगतान पूरा होते ही यही मुहूर्त आपके फ़ोन में खुल जाएगा।</p><label for="mzg-n">अपना नाम दर्ज करें</label><input id="mzg-n" autocomplete="name" placeholder="आपका नाम"><label for="mzg-p">अपना मोबाइल नंबर दर्ज करें</label><input id="mzg-p" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10 अंक का मोबाइल नंबर"><label>आपका चुना हुआ मुहूर्त (अपने आप पहचाना गया)</label><div class="mzg-m" id="mzg-t"></div><p class="mzg-e" id="mzg-e"></p><button type="button" class="mzg-btn" id="mzg-go">आगे बढ़ें — भुगतान पेज →</button></div>'
++'<div class="mzg-v" id="mzg-2"><h3>💳 भुगतान पेज</h3><p>जानकारी जाँच लीजिए। नीचे बटन दबाने पर Razorpay का सुरक्षित भुगतान पेज खुलेगा। भुगतान के बाद इसी मुहूर्त पर वापस आइए।</p><div class="mzg-sum" id="mzg-s2"></div><button type="button" class="mzg-btn" id="mzg-pay">💳 अभी भुगतान करें</button><button type="button" class="mzg-bk" id="mzg-bk">← जानकारी बदलें</button></div>'
++'<div class="mzg-v" id="mzg-3"><h3>✅ भुगतान हो गया?</h3><p>आप भुगतान के पेज से लौटे हैं। भुगतान हो चुका हो तो नीचे दबाइए, आपका मुहूर्त खुल जाएगा।</p><div class="mzg-sum" id="mzg-s3"></div><button type="button" class="mzg-btn" id="mzg-ok" style="background:linear-gradient(135deg,#12713a,#1d9a4b)">✅ हाँ, भुगतान हो गया — मुहूर्त खोलें</button><button type="button" class="mzg-bk" id="mzg-again">भुगतान दोबारा करें</button><button type="button" class="mzg-bk" id="mzg-cancel">रद्द करें</button></div></div>';
+document.body.appendChild(ov);adminUI();
+var cur=null,pass=null;
+function view(n){[1,2,3,4,5].forEach(function(i){$('#mzg-'+i).classList.toggle('on',i===n)})}
+function show(){ov.classList.add('open');document.body.style.overflow='hidden'}
+function hide(){ov.classList.remove('open');document.body.style.overflow=''}
+function sum(id,c){$(id).innerHTML='<div><span>नाम</span><b>'+esc(c.name)+'</b></div><div><span>मोबाइल</span><b>'+esc(c.phone)+'</b></div><div><span>मुहूर्त</span><b>'+esc(c.title)+'</b></div>'}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function openGate(btn){var u=ls(USR)||{};cur={id:btn.id,title:title(btn)};$('#mzg-t').textContent=cur.title;$('#mzg-n').value=u.name||'';$('#mzg-p').value=u.phone||'';$('#mzg-e').textContent='';view(1);show();setTimeout(function(){$(u.name?'#mzg-p':'#mzg-n').focus()},350)}
+$('#mzg-p').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,10)});
+$('#mzg-go').onclick=function(){var n=$('#mzg-n').value.trim(),p=$('#mzg-p').value.trim(),e=$('#mzg-e');
+ if(n.length<2){e.textContent='कृपया अपना नाम दर्ज करें।';$('#mzg-n').focus();return}
+ if(!/^[6-9]\d{9}$/.test(p)){e.textContent='कृपया सही 10 अंक का मोबाइल नंबर दर्ज करें।';$('#mzg-p').focus();return}
+ e.textContent='';cur.name=n;cur.phone=p;if(p===ADM){admOtpStart(n);return}ls(USR,{name:n,phone:p});sum('#mzg-s2',cur);view(2)};
+$('#mzg-bk').onclick=function(){view(1)};
+$('#mzg-pay').onclick=function(){if(!cur)return;ls(PEND,{id:cur.id,title:cur.title,name:cur.name,phone:cur.phone,t:Date.now()});
+ mail('⏳ भुगतान शुरू — '+who(cur),rec(cur,ST.start,{'ध्यान दें':'यह सिर्फ़ संकेत है कि ग्राहक भुगतान पेज पर गया। भुगतान हुआ या नहीं, इसकी अगली मेल से पता चलेगा।'}));
+ var b=this;b.disabled=true;b.textContent='भुगतान पेज खुल रहा है…';setTimeout(function(){location.href=PAY},450)};
+function go(id){var b=document.getElementById(id);if(!b)return;sec.style.display='block';pass=id;
+ setTimeout(function(){var nav=document.getElementById('nav'),y=sec.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+10);window.scrollTo({top:y,behavior:'smooth'});
+  setTimeout(function(){if(!b.classList.contains('open'))b.click();pass=null;setTimeout(function(){b.scrollIntoView({behavior:'smooth',block:'center'})},700)},450)},60)}
+function finish(pe,pid,auto,lid){unlock(pe.id);ls(PEND,null);
+ mail((auto?'✅ भुगतान सफल — ':'⚠️ भुगतान की पुष्टि नहीं — ')+who(pe),rec(pe,auto?ST.ok:ST.unv,auto?{'Payment ID':pid,'Payment Link ID':lid||'-','मुहूर्त खुला':'हाँ, '+DAYS+' दिन के लिए','जाँच':'Razorpay Dashboard → Payments में इस Payment ID से मिलान करके पक्का कर लें।'}:{'मुहूर्त खुला':'हाँ, '+DAYS+' दिन के लिए','ध्यान दें':'ग्राहक ने खुद भुगतान हो गया बताया है — कृपया Razorpay Dashboard में जाँच लें।'}));
+ try{if(location.search)history.replaceState(null,'',location.pathname+location.hash)}catch(x){}
+ hide();var pre=document.getElementById('pre'),en=document.getElementById('en');if(pre&&en&&!pre.classList.contains('go'))try{en.click()}catch(x){}
+ setTimeout(function(){go(pe.id)},pre?500:0)}
+$('#mzg-ok').onclick=function(){var pe=ls(PEND);if(pe)finish(pe,'',false)};
+$('#mzg-again').onclick=function(){var pe=ls(PEND);if(pe){cur=pe;sum('#mzg-s2',pe);view(2)}};
+$('#mzg-cancel').onclick=function(){var pe=ls(PEND);if(pe)mail('❌ भुगतान नहीं हुआ — '+who(pe),rec(pe,ST.fail,{'ध्यान दें':'ग्राहक ने भुगतान रद्द किया या पूरा नहीं किया। चाहें तो फ़ोन करके पूछ सकते हैं।'}));ls(PEND,null);hide()};
+ov.querySelector('.mzg-x').onclick=hide;ov.addEventListener('click',function(e){if(e.target===ov)hide()});addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))hide()});
+/* सेक्शन में टैप पकड़ना (वाइवाह छोड़कर) */
+sec.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mz-big');if(!b||!sec.contains(b)||b.id===FREE)return;if(pass===b.id||unlocked(b.id))return;e.stopPropagation();e.preventDefault();openGate(b)},true);
+/* भुगतान से वापसी */
+function qp(){var q=new URLSearchParams(location.search);return {st:q.get('razorpay_payment_link_status'),pid:q.get('razorpay_payment_id')||'',lid:q.get('razorpay_payment_link_id')||''}}
+function seen(i){return (ls(SEEN)||[]).indexOf(i)>=0}
+function mark(i){var a=ls(SEEN)||[];a.push(i);ls(SEEN,a.slice(-30))}
+function clean(){try{if(location.search)history.replaceState(null,'',location.pathname+location.hash)}catch(x){}}
+function check(){var p=qp(),paid=p.st==='paid'&&/^pay_[A-Za-z0-9]{8,30}$/.test(p.pid),pe=ls(PEND);
+ if(paid&&!pe&&!seen(p.pid)){mark(p.pid);clean();mail('⚠️ भुगतान आया, पर ग्राहक की जानकारी नहीं मिली — '+p.pid,{'भुगतान स्थिति':ST.ok,'Payment ID':p.pid,'Payment Link ID':p.lid||'-','समय (IST)':stamp(),'ध्यान दें':'ग्राहक किसी दूसरे ब्राउज़र/ऐप में लौटा, इसलिए नाम, मोबाइल और मुहूर्त की जानकारी नहीं मिल सकी। Razorpay Dashboard में इस Payment ID से ग्राहक का मोबाइल देखकर संपर्क करें।'});return}
+ if(!pe||ov.classList.contains('open'))return;
+ if(Date.now()-pe.t>3*864e5){ls(PEND,null);return}
+ if(paid){mark(p.pid);finish(pe,p.pid,true,p.lid);return}
+ var left=12000-(Date.now()-pe.t);if(left>0){clearTimeout(check.t);check.t=setTimeout(check,left+200);return}
+ sum('#mzg-s3',pe);view(3);show()}
+
+/* ===== एडमिन: पासवर्ड + OTP (सिर्फ़ ऑनलाइन चल रही वेबसाइट पर) ===== */
+var ADM='9166383424',PWH={s:'d9b2751d943abdfc1b9c7a1e',i:250000,h:'e6462a193edebcba45d06d31908e1e11896c390bf952a13ac47a47af7390fe08'},AK='rp_adm',OTPLOG='rp_adm_otp',LOCK='rp_adm_lock',otp=null;
+function onlineHost(){var h=location.hostname;return /^https?:$/.test(location.protocol)&&!!h&&!/^(localhost|127\.|0\.0\.0\.0|\[?::1\]?|10\.|192\.168\.)/.test(h)&&!/\.local$/.test(h)}
+function isAdmin(){var a=ls(AK);return !!(a&&a.v===1)&&onlineHost()}
+function cryptoOK(){return !!(window.crypto&&crypto.subtle)}
+function enc(s){return new TextEncoder().encode(s)}
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+function pbk(pw){return crypto.subtle.importKey('raw',enc(pw),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc(PWH.s),iterations:PWH.i},k,256)}).then(hex)}
+function sha(s){return crypto.subtle.digest('SHA-256',enc(s)).then(hex)}
+function pill(){var p=document.getElementById('mzadm');if(!isAdmin()){if(p)p.remove();return}if(p)return;p=document.createElement('button');p.id='mzadm';p.type='button';p.textContent='👑 एडमिन मोड चालू · बाहर निकलें';p.onclick=function(){if(confirm('एडमिन मोड बंद करें?')){ls(AK,null);badges();pill()}};document.body.appendChild(p)}
+function adminIn(how){ls(AK,{v:1,t:Date.now()});badges();pill();mail('🔑 एडमिन लॉगिन हुआ — '+how,{'समय (IST)':stamp(),'तरीका':how,'ब्राउज़र':navigator.userAgent.slice(0,140),'ध्यान दें':'यह आप न हों तो तुरंत पासवर्ड बदलवा लें।'});var id=cur&&cur.id;hide();if(id)setTimeout(function(){go(id)},250)}
+function adminUI(){
+ var st=document.createElement('style');st.textContent='#mzadm{position:fixed;left:12px;bottom:86px;z-index:440;padding:8px 14px;border-radius:99px;border:2px solid var(--gd);background:var(--s);color:var(--a2);font:700 12px \"Noto Sans Devanagari\",sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.25);cursor:pointer}.mzg-lk{display:block;margin:14px auto 0;background:none;border:0;color:var(--m);font:600 12.5px \"Noto Sans Devanagari\",sans-serif;text-decoration:underline;cursor:pointer}';document.head.appendChild(st);
+ var b=ov.querySelector('.mzg-b');
+ b.insertAdjacentHTML('beforeend','<div class="mzg-v" id="mzg-4"><h3>🔑 एडमिन लॉगिन</h3><p>पासवर्ड डालिए। सही होने पर सारे मुहूर्त खुल जाएँगे।</p><label for="mzg-pw">पासवर्ड</label><input id="mzg-pw" type="password" autocomplete="current-password" placeholder="एडमिन पासवर्ड"><p class="mzg-e" id="mzg-e4"></p><button type="button" class="mzg-btn" id="mzg-pwgo">खोलें</button><button type="button" class="mzg-bk" id="mzg-bk4">← वापस</button></div>'
+ +'<div class="mzg-v" id="mzg-5"><h3>🔐 OTP डालिए</h3><p id="mzg-i5">OTP भेज रहे हैं…</p><label for="mzg-otp">6 अंक का OTP</label><input id="mzg-otp" type="tel" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="______"><p class="mzg-e" id="mzg-e5"></p><button type="button" class="mzg-btn" id="mzg-otpgo">सत्यापित करें</button><button type="button" class="mzg-bk" id="mzg-resend">OTP दोबारा भेजें</button><button type="button" class="mzg-bk" id="mzg-bk5">← वापस</button></div>');
+ $('#mzg-go').insertAdjacentHTML('afterend','<button type="button" class="mzg-lk" id="mzg-adm">🔑 एडमिन लॉगिन</button>');
+ $('#mzg-adm').onclick=function(){$('#mzg-e4').textContent='';$('#mzg-pw').value='';view(4);setTimeout(function(){$('#mzg-pw').focus()},300)};
+ $('#mzg-bk4').onclick=function(){view(1)};$('#mzg-bk5').onclick=function(){otp=null;view(1)};
+ $('#mzg-pw').addEventListener('keydown',function(e){if(e.key==='Enter')$('#mzg-pwgo').click()});
+ $('#mzg-otp').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,6)});
+ $('#mzg-otp').addEventListener('keydown',function(e){if(e.key==='Enter')$('#mzg-otpgo').click()});
+ $('#mzg-pwgo').onclick=function(){var e=$('#mzg-e4'),pw=$('#mzg-pw').value,s=ls(LOCK)||{};e.textContent='';
+  if(s.until&&s.until>Date.now()){e.textContent='बहुत बार गलत पासवर्ड डाला गया। '+Math.ceil((s.until-Date.now())/60000)+' मिनट बाद कोशिश करें।';return}
+  if(!onlineHost()){e.textContent='एडमिन लॉगिन सिर्फ़ ऑनलाइन चल रही वेबसाइट पर काम करता है।';return}
+  if(!cryptoOK()){e.textContent='इस ब्राउज़र में सुरक्षित लॉगिन नहीं चल सकता (https वाली साइट चाहिए)।';return}
+  if(!pw){e.textContent='पासवर्ड डालिए।';return}
+  var btn=this;btn.disabled=true;btn.textContent='जाँच रहे हैं…';
+  pbk(pw.trim().replace(/\.+$/,'')).then(function(h){btn.disabled=false;btn.textContent='खोलें';
+   if(h===PWH.h){ls(LOCK,null);$('#mzg-pw').value='';adminIn('पासवर्ड से')}
+   else{var n=((ls(LOCK)||{}).n||0)+1;if(n>=5){ls(LOCK,{n:0,until:Date.now()+600000});mail('⚠️ एडमिन पासवर्ड 5 बार गलत डाला गया',{'समय (IST)':stamp(),'ब्राउज़र':navigator.userAgent.slice(0,140),'ध्यान दें':'किसी ने एडमिन पासवर्ड का अंदाज़ा लगाने की कोशिश की। 10 मिनट के लिए रोक दिया गया है।'});e.textContent='5 बार गलत। 10 मिनट के लिए रोक दिया गया है।'}else{ls(LOCK,{n:n});e.textContent='पासवर्ड गलत है ('+(5-n)+' कोशिश बाकी)।'}}
+  }).catch(function(){btn.disabled=false;btn.textContent='खोलें';e.textContent='कुछ गड़बड़ हुई, फिर कोशिश करें।'})};
+ $('#mzg-otpgo').onclick=function(){var e=$('#mzg-e5'),v=$('#mzg-otp').value.trim();e.textContent='';
+  if(!otp){e.textContent='पहले OTP मँगाइए।';return}
+  if(Date.now()>otp.exp){otp=null;e.textContent='OTP की समय सीमा खत्म हो गई। नया OTP मँगाइए।';return}
+  if(!/^\d{6}$/.test(v)){e.textContent='6 अंक का OTP डालिए।';return}
+  sha(v+otp.s).then(function(h){if(!otp)return;if(h===otp.h){otp=null;$('#mzg-otp').value='';adminIn('OTP से (9166383424)')}else{otp.tries++;if(otp.tries>=3){otp=null;e.textContent='3 बार गलत। नया OTP मँगाइए।'}else e.textContent='OTP गलत है ('+(3-otp.tries)+' कोशिश बाकी)।'}})};
+ $('#mzg-resend').onclick=function(){var e=$('#mzg-e5');if(otp&&Date.now()-otp.last<30000){e.textContent='थोड़ा रुकिए, 30 सेकंड बाद दोबारा मँगाइए।';return}admOtpSend((cur&&cur.name)||'')};
+}
+function admOtpStart(n){$('#mzg-e5').textContent='';$('#mzg-otp').value='';view(5);admOtpSend(n)}
+function admOtpSend(name){var e=$('#mzg-e5'),i=$('#mzg-i5'),a=(ls(OTPLOG)||[]).filter(function(t){return Date.now()-t<36e5});e.textContent='';
+ if(!onlineHost()){i.textContent='';e.textContent='OTP सिर्फ़ ऑनलाइन चल रही वेबसाइट पर काम करता है।';return}
+ if(!cryptoOK()){i.textContent='';e.textContent='इस ब्राउज़र में सुरक्षित OTP नहीं चल सकता (https वाली साइट चाहिए)।';return}
+ if(a.length>=3){i.textContent='';e.textContent='1 घंटे में सिर्फ़ 3 बार OTP मँगा सकते हैं। बाद में कोशिश करें।';return}
+ var n=''+(crypto.getRandomValues(new Uint32Array(1))[0]%1000000);while(n.length<6)n='0'+n;var salt=Math.random().toString(36).slice(2);
+ i.textContent='OTP भेज रहे हैं…';
+ sha(n+salt).then(function(h){return send({id:'otp-'+Date.now(),s:'🔐 एडमिन लॉगिन OTP',d:{'OTP':n,'मान्य':'5 मिनट','नंबर डाला गया':ADM,'फ़ॉर्म में नाम':name||'-','समय (IST)':stamp()}}).then(function(){otp={h:h,s:salt,exp:Date.now()+300000,tries:0,last:Date.now()};a.push(Date.now());ls(OTPLOG,a);i.textContent='6 अंक का OTP एडमिन के Gmail पर भेजा गया है (5 मिनट मान्य)। मेल आने में 1-2 मिनट लग सकते हैं।'})})
+ .catch(function(){otp=null;i.textContent='';e.textContent='OTP भेज नहीं सका — इंटरनेट जाँचकर दोबारा कोशिश करें।'})}
+pill();
+badges();setTimeout(check,400);setTimeout(flush,2500);addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(check,300)});
+})();
+
+</script>
 </body>
 </html>
