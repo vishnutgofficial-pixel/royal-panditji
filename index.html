@@ -2646,6 +2646,11 @@ decorAll();
 .yg-ln{margin:4px 0}.yg-w{color:#b1201a;font-weight:700}
 .yg-row{border-left:4px solid #e08a00;padding-left:10px}
 .mz-d.s.yg-dot::after{content:'';position:absolute;top:4px;right:5px;width:6px;height:6px;border-radius:50%;background:#e08a00}
+.bh-row{border-left:4px solid #1d9a4b;padding-left:10px}.bh-row.bh-bad{border-left-color:#d7261e}.bh-row.bh-mix{border-left-color:#ff8a00}
+.bh-ic{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;color:#fff;font:800 14px 'Noto Sans Devanagari',sans-serif;vertical-align:middle}
+.bh-ok .bh-ic{background:#1d9a4b}.bh-bad .bh-ic{background:#d7261e}.bh-mix .bh-ic{background:#ff8a00}
+.bh-st{font-weight:800}.bh-ok .bh-st{color:#12713a}.bh-bad .bh-st{color:#b1201a}.bh-mix .bh-st{color:#c46a00}
+.bh-ln{margin:5px 0}.bh-nt{display:block;color:var(--m);margin-top:4px}
 </style>
 <script>(function(){
 var sec=document.getElementById('muhurat');if(!sec)return;
@@ -2680,14 +2685,46 @@ window.YG={list:list,
   return '<div class="pgi"><i>शुभ योग</i><b>'+L.map(function(x){return YE[x.k]+' '+YN[x.k]}).join('<br>')+'</b><span>'+L.map(function(x){return tm(x.e)}).join('<br>')+'</span></div>'},
  qrow:function(y,m,d){var L=list(y,m,d);if(!L.length)return '';return '<div class="rw"><span>शुभ योग</span><b>'+L.map(function(x){return YN[x.k]+' ('+tm(x.e)+')'}).join('<br>')+'</b></div>'}};
 /* ---- बाकी सभी मुहूर्त कार्डों के विवरण-बॉक्स में योग जोड़ना ---- */
+/* ---- भद्रा (विष्टि करण) विचार: GHANTEL, चूरू के अनुसार ---- */
+var PG=window.PG,BC={};
+function bhInfo(y,m,d){var key=y+'-'+m+'-'+d;if(BC[key])return BC[key];
+ if(!PG||!PG.endTime||!PG.elong)return null;
+ var IST=PG.IST,day0=Date.UTC(y,m-1,d)-IST,day1=day0+864e5,kf=function(x){return Math.floor(PG.elong(x)/6)},
+  j=PG.ms2jd(day0-30*36e5),jE=PG.ms2jd(day1),prev=null,segs=[],guard=0;
+ while(j<jE&&guard++<12){var n=kf(j),e=PG.endTime(kf,j,2);if(e==null)break;
+  if(prev!=null&&n>=7&&n<=56&&(n-1)%7===6){var sMs=PG.jd2ms(prev),eMs=PG.jd2ms(e);
+   if(eMs>day0&&sMs<day1){var ri=Math.floor(PG.sidMoon(prev)/30)%12;
+    var lk=[3,4,10,11].indexOf(ri)>=0?'p':([0,1,2,7].indexOf(ri)>=0?'s':'t');
+    segs.push({s:sMs,e:eMs,ri:ri,lk:lk})}}
+  prev=e;j=e+1e-5}
+ var st='ok',st0=null;
+ try{st0=PG.sunTimes(y,m,d,28.2965,74.964)}catch(x){}
+ var rise=st0&&st0.rise?st0.rise:day0+6*36e5,set=st0&&(st0.set||st0.sunset)?(st0.set||st0.sunset):day0+18*36e5;
+ if(segs.length){st='mix';segs.forEach(function(g){if(g.lk==='p'&&g.e>rise&&g.s<set)st='bad'})}
+ return BC[key]={segs:segs,st:st,day0:day0}}
+function bhT(ms,day0){var t=new Date(ms+PG.IST),h=t.getUTCHours(),mi=t.getUTCMinutes(),ap=h>=12?'PM':'AM',h12=h%12||12,
+ str=('0'+h12).slice(-2)+':'+('0'+mi).slice(-2)+' '+ap,off=Math.floor((ms-day0)/864e5);
+ if(off===0)return str;var dt=new Date(day0+off*864e5+PG.IST);return dt.getUTCDate()+' '+MS[dt.getUTCMonth()]+' '+str}
+var LOKA={p:'पृथ्वी लोक — अशुभ',s:'स्वर्ग लोक — दोष नहीं',t:'पाताल लोक — दोष नहीं'};
+function bhRow(y,m,d){var I=bhInfo(y,m,d);if(!I)return '';
+ var ic={ok:'✔',bad:'✖',mix:'!'},tx={ok:'भद्रा नहीं — शुभ',bad:'भद्रा अशुभ — शुभ कार्य वर्जित',mix:'भद्रा है, पर मध्यम — सावधानी रखें'};
+ var h='<div class="mz-row bh-row bh-'+I.st+'"><b>भद्रा विचार (GHANTEL, चूरू):</b> <span class="bh-ic">'+ic[I.st]+'</span> <span class="bh-st">'+tx[I.st]+'</span>';
+ if(!I.segs.length)h+='<br><small>इस दिन (00:00–24:00) विष्टि करण / भद्रा नहीं है।</small>';
+ I.segs.forEach(function(g){h+='<div class="bh-ln"><small>प्रारंभ: <b>'+bhT(g.s,I.day0)+'</b> · अंत: <b>'+bhT(g.e,I.day0)+'</b><br>चंद्र राशि '+RS[g.ri]+' → भद्रा '+LOKA[g.lk]+'</small></div>'});
+ if(I.segs.length)h+='<small class="bh-nt">पृथ्वी लोक की भद्रा दिन में पड़े तो ❌, स्वर्ग/पाताल लोक की या रात्रि की भद्रा हो तो मध्यम।</small>';
+ return h+'</div>'}
+window.BH={row:bhRow,info:bhInfo};
 function decorBox(box){
- if(box.id==='yg-dt'||box.querySelector('.yg-row'))return;
+ if(box.id==='yg-dt')return;
  var h3=box.querySelector('h3');if(!h3)return;
  var mm=h3.textContent.match(/(\d{1,2})\s+(\S+)\s+(20\d\d)/);if(!mm)return;
  var mi=MN.indexOf(mm[2]);if(mi<0)return;
- var html=window.YG.row(+mm[3],mi+1,+mm[1]);if(!html)return;
+ var add='';
+ if(!box.querySelector('.yg-row'))add+=window.YG.row(+mm[3],mi+1,+mm[1]);
+ if(!box.querySelector('.bh-row')){try{add+=bhRow(+mm[3],mi+1,+mm[1])}catch(x){}}
+ if(!add)return;
  var fin=box.querySelector('.mz-fin');
- if(fin)fin.insertAdjacentHTML('beforebegin',html);else box.insertAdjacentHTML('beforeend',html)}
+ if(fin)fin.insertAdjacentHTML('beforebegin',add);else box.insertAdjacentHTML('beforeend',add)}
 ['mz-dt','jw-dt','vh-dt','ag-dt','vv-dt','gp-dt','jg-dt','vp-dt','gr-dt'].forEach(function(id){
  var b=document.getElementById(id);if(!b)return;
  new MutationObserver(function(){decorBox(b)}).observe(b,{childList:true});decorBox(b)});
@@ -2696,11 +2733,11 @@ var l0=document.querySelector('.br img'),LOGO=l0?l0.src:'';
 var sg0=document.querySelector('img.mz-sg'),SIG=sg0?sg0.src:'';
 var opts='<option value="-1">— चुनें —</option>'+RS.map(function(r,i){return '<option value="'+i+'">'+r+'</option>'}).join('');
 var H='<button type="button" class="mz-big" id="mz-yoga-big" aria-expanded="false" style="margin-top:14px"><span class="mz-bi">🌟</span><span class="mz-bt"><b>योग</b><small>रवि योग · अमृत सिद्धि योग · सर्वार्थ सिद्धि योग · 2027–2029 (कुल '+TOTAL+' दिन)</small><em>टैप करके योग के फ़ोल्डर खोलें</em></span><span class="mz-ba">⌄</span></button>'+
-'<div id="mzc-yoga" style="display:none"><div class="mz-hd"><p><b>शुभ योग पंचांग — 2027 से 2029 (आरंभ व समाप्ति के समय सहित)</b></p><p><b>स्थान:</b> Ghantel (चूरू), राजस्थान · <b>अक्षांश:</b> 28°18\' N · <b>देशांतर:</b> 74°58\' E · IST (UTC+5:30)</p></div>'+
+'<div id="mzc-yoga" style="display:none"><div class="mz-hd"><p><b>शुभ योग पंचांग — 2027 से 2029 (आरंभ व समाप्ति के समय सहित)</b></p><p><b>स्थान:</b> GHANTEL (चूरू), राजस्थान · <b>अक्षांश:</b> 28°18\' N · <b>देशांतर:</b> 74°58\' E · IST (UTC+5:30)</p></div>'+
 '<div class="mz-card"><h3>📁 योग फ़ोल्डर चुनें</h3><div class="yg-fold" id="yg-fold">'+KEYS.map(function(k,i){return '<button type="button" data-k="'+k+'"><i>'+YE[k]+'</i><span>फ़ोल्डर '+(i+1)+': '+YN[k]+'<small>वर्ष 2027, 2028, 2029 · कुल '+CNT[k]+' दिन</small></span></button>'}).join('')+'</div></div>'+
 '<div id="yg-body" style="display:none"><div class="mz-nx" id="yg-nx"></div><div class="mz-card"><div class="mz-sel"><label for="yg-r">जातक की जन्म राशि (चंद्रबल जाँच के लिए):</label><select id="yg-r">'+opts+'</select></div><div class="mz-sel"><label for="yg-ym">माह चुनें:</label><select id="yg-ym"></select></div><div class="mz-cn"><button id="yg-p" aria-label="पिछला माह">‹</button><b id="yg-t"></b><button id="yg-n" aria-label="अगला माह">›</button></div><div class="mz-g" id="yg-g"></div><div class="mz-lg"><span>योग वाला दिन</span><span class="a">चंद्रबल अनुकूल</span><span class="b">चंद्रबल वर्जित</span></div></div>'+
 '<div class="mz-card mz-dt" id="yg-dt"></div><div class="mz-card" id="yg-lc"></div></div>'+
-'<div class="mz-card"><h3>योग के नियम एवं समय गणना</h3><ul><li><b>रवि योग:</b> सूर्य नक्षत्र से 4, 6, 9, 10, 13 अथवा 20वें नक्षत्र पर चंद्रमा होने से बनता है (13 कुयोगों का शमन)।</li><li><b>अमृत सिद्धि योग:</b> रविवार+हस्त, सोमवार+मृगशिरा, मंगलवार+अश्विनी, बुधवार+अनुराधा, गुरुवार+पुष्य, शुक्रवार+रेवती, शनिवार+रोहिणी। वर्जना: मंगल+अश्विनी में गृह-प्रवेश, शनि+रोहिणी में यात्रा, गुरु+पुष्य में विवाह वर्जित।</li><li><b>सर्वार्थ सिद्धि योग:</b> निश्चित वार व शुभ नक्षत्रों का संयोग।</li><li>सभी समय चूरू/घांटेल के स्थानीय सूर्योदय एवं भारतीय मानक समय (IST) पर आधारित हैं। अंतिम निर्णय से पहले पंडित जी से पुष्टि करें।</li></ul></div></div>';
+'<div class="mz-card"><h3>योग के नियम एवं समय गणना</h3><ul><li><b>रवि योग:</b> सूर्य नक्षत्र से 4, 6, 9, 10, 13 अथवा 20वें नक्षत्र पर चंद्रमा होने से बनता है (13 कुयोगों का शमन)।</li><li><b>अमृत सिद्धि योग:</b> रविवार+हस्त, सोमवार+मृगशिरा, मंगलवार+अश्विनी, बुधवार+अनुराधा, गुरुवार+पुष्य, शुक्रवार+रेवती, शनिवार+रोहिणी। वर्जना: मंगल+अश्विनी में गृह-प्रवेश, शनि+रोहिणी में यात्रा, गुरु+पुष्य में विवाह वर्जित।</li><li><b>सर्वार्थ सिद्धि योग:</b> निश्चित वार व शुभ नक्षत्रों का संयोग।</li><li>सभी समय चूरू/GHANTEL के स्थानीय सूर्योदय एवं भारतीय मानक समय (IST) पर आधारित हैं। अंतिम निर्णय से पहले पंडित जी से पुष्टि करें।</li></ul></div></div>';
 sec.insertAdjacentHTML('beforeend',H);
 var big=$('#mz-yoga-big'),cont=$('#mzc-yoga');
 big.addEventListener('click',function(){var o=cont.style.display==='none';cont.style.display=o?'block':'none';big.classList.toggle('open',o);big.setAttribute('aria-expanded',o?'true':'false')});
@@ -2716,7 +2753,7 @@ function nextInfo(){var t=new Date(),n=new Date(t.getFullYear(),t.getMonth(),t.g
  DATA.D[YK].forEach(function(e){if(!best&&new Date(e[0],e[1]-1,e[2])>=n)best=e});
  $('#yg-nx').innerHTML=best?'अगला '+YN[YK]+': <b>'+dstr(best)+'</b> · '+tm(best):'इस संकलन (2027–2029) के सभी '+YN[YK]+' बीत चुके हैं।'}
 function shareTxt(e){var L=['🙏 Royal Pandit — '+YN[YK],'📅 '+dstr(e),'⏰ योग समय (IST): '+tm(e),'🌙 '+tithi(e)+' · '+naks(e),'चंद्र राशि: '+rashis(e)];
- if(e[12])L.push('⚠️ '+REMT[e[12]]);L.push('✍️ Dhanesh Kumar','📍 Ghantel (चूरू), राजस्थान');return L.join('\n')}
+ if(e[12])L.push('⚠️ '+REMT[e[12]]);L.push('✍️ Dhanesh Kumar','📍 GHANTEL (चूरू), राजस्थान');return L.join('\n')}
 function detail(){var box=$('#yg-dt'),mi=CMI,y=2027+Math.floor(mi/12),m=mi%12;
  if(!CD||!MAPK[YK][mi+'-'+CD]){var nx=nextMonthFrom(mi);
   box.innerHTML=top()+'<h3>'+MN[m]+' '+y+' — कोई '+YN[YK]+' नहीं</h3><p>इस माह में PDF के अनुसार '+YN[YK]+' सूचीबद्ध नहीं है।</p>'+(nx>=0?'<p><button type="button" class="mz-chip" id="yg-go" style="cursor:pointer">अगला उपलब्ध माह: '+MN[nx%12]+' '+(2027+Math.floor(nx/12))+' ›</button></p>':'')+'<div class="mz-row mz-fin"><div class="mz-fl mz-hint">कृपया अगला या पिछला माह चुनें।</div>'+sigBox()+'</div>';
